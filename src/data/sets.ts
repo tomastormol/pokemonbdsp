@@ -1332,144 +1332,6 @@ export const SETS: Record<string, PokemonSet[]> = {
       "ivs": "0 Spe"
     }
   ],
-  "mine-slow-fortress": [
-    {
-      "species": "Dusknoir",
-      "speciesEs": "Dusknoir",
-      "dex": 477,
-      "spriteId": 477,
-      "gender": null,
-      "item": "Lum Berry",
-      "itemEs": "Baya Ziuela",
-      "moves": [
-        {
-          "en": "Trick Room",
-          "es": "Espacio Raro"
-        },
-        {
-          "en": "Will-O-Wisp",
-          "es": "Fuego Fatuo"
-        },
-        {
-          "en": "Pain Split",
-          "es": "Divide Dolor"
-        },
-        {
-          "en": "Night Shade",
-          "es": "Tinieblas"
-        }
-      ],
-      "showdown": "Dusknoir @ Lum Berry\nAbility: Pressure\nEVs: 252 HP / 128 Def / 128 SpD\nSassy Nature\nIVs: 0 Atk / 0 Spe\n- Trick Room\n- Will-O-Wisp\n- Pain Split\n- Night Shade",
-      "ability": "Pressure",
-      "abilityEs": "Presión",
-      "evs": "252 HP / 128 Def / 128 SpD",
-      "nature": "Sassy",
-      "natureEs": "Grosera",
-      "ivs": "0 Atk / 0 Spe"
-    },
-    {
-      "species": "Hariyama",
-      "speciesEs": "Hariyama",
-      "dex": 297,
-      "spriteId": 297,
-      "gender": null,
-      "item": "Flame Orb",
-      "itemEs": "Llamasfera",
-      "moves": [
-        {
-          "en": "Fake Out",
-          "es": "Sorpresa"
-        },
-        {
-          "en": "Close Combat",
-          "es": "A Bocajarro"
-        },
-        {
-          "en": "Knock Off",
-          "es": "Desarme"
-        },
-        {
-          "en": "Heavy Slam",
-          "es": "Cuerpo Pesado"
-        }
-      ],
-      "showdown": "Hariyama @ Flame Orb\nAbility: Guts\nEVs: 252 Atk / 128 Def / 128 SpD\nBrave Nature\nIVs: 0 Spe\n- Fake Out\n- Close Combat\n- Knock Off\n- Heavy Slam",
-      "ability": "Guts",
-      "abilityEs": "Agallas",
-      "evs": "252 Atk / 128 Def / 128 SpD",
-      "nature": "Brave",
-      "natureEs": "Audaz",
-      "ivs": "0 Spe"
-    },
-    {
-      "species": "Rhyperior",
-      "speciesEs": "Rhyperior",
-      "dex": 464,
-      "spriteId": 464,
-      "gender": null,
-      "item": "Passho Berry",
-      "itemEs": "Baya Pasio",
-      "moves": [
-        {
-          "en": "Rock Slide",
-          "es": "Avalancha"
-        },
-        {
-          "en": "Drill Run",
-          "es": "Taladradora"
-        },
-        {
-          "en": "Megahorn",
-          "es": "Megacuerno"
-        },
-        {
-          "en": "Protect",
-          "es": "Protección"
-        }
-      ],
-      "showdown": "Rhyperior @ Passho Berry\nAbility: Solid Rock\nEVs: 252 HP / 252 Atk / 4 SpD\nBrave Nature\nIVs: 0 Spe\n- Rock Slide\n- Drill Run\n- Megahorn\n- Protect",
-      "ability": "Solid Rock",
-      "abilityEs": "Roca Sólida",
-      "evs": "252 HP / 252 Atk / 4 SpD",
-      "nature": "Brave",
-      "natureEs": "Audaz",
-      "ivs": "0 Spe"
-    },
-    {
-      "species": "Slowking",
-      "speciesEs": "Slowking",
-      "dex": 199,
-      "spriteId": 199,
-      "gender": null,
-      "item": "Sitrus Berry",
-      "itemEs": "Baya Zidra",
-      "moves": [
-        {
-          "en": "Trick Room",
-          "es": "Espacio Raro"
-        },
-        {
-          "en": "Scald",
-          "es": "Escaldar"
-        },
-        {
-          "en": "Psychic",
-          "es": "Psíquico"
-        },
-        {
-          "en": "Protect",
-          "es": "Protección"
-        }
-      ],
-      "showdown": "Slowking @ Sitrus Berry\nAbility: Regenerator\nEVs: 252 HP / 252 SpA / 4 SpD\nQuiet Nature\nIVs: 0 Atk / 0 Spe\n- Trick Room\n- Scald\n- Psychic\n- Protect",
-      "ability": "Regenerator",
-      "abilityEs": "Regeneración",
-      "evs": "252 HP / 252 SpA / 4 SpD",
-      "nature": "Quiet",
-      "natureEs": "Mansa",
-      "ivs": "0 Atk / 0 Spe"
-    }
-  ],
   "mine-la-muralla": [
     {
       "species": "Togekiss",
@@ -1572,6 +1434,144 @@ export const SETS: Record<string, PokemonSet[]> = {
       "nature": "Timid",
       "natureEs": "Miedosa",
       "ivs": "0 Atk"
+    }
+  ],
+  "mine-tr-agallas": [
+    {
+      "species": "Dusknoir",
+      "speciesEs": "Dusknoir",
+      "dex": 477,
+      "spriteId": 477,
+      "gender": null,
+      "item": "Sitrus Berry",
+      "itemEs": "Baya Zidra",
+      "moves": [
+        {
+          "en": "Night Shade",
+          "es": "Tinieblas"
+        },
+        {
+          "en": "Will-O-Wisp",
+          "es": "Fuego Fatuo"
+        },
+        {
+          "en": "Pain Split",
+          "es": "Divide Dolor"
+        },
+        {
+          "en": "Trick Room",
+          "es": "Espacio Raro"
+        }
+      ],
+      "showdown": "Dusknoir @ Sitrus Berry\nAbility: Frisk\nEVs: 252 HP / 64 Def / 192 SpD\nRelaxed Nature\nIVs: 0 Atk / 0 Spe\n- Night Shade\n- Will-O-Wisp\n- Pain Split\n- Trick Room",
+      "ability": "Frisk",
+      "abilityEs": "Cacheo",
+      "evs": "252 HP / 64 Def / 192 SpD",
+      "nature": "Relaxed",
+      "natureEs": "Plácida",
+      "ivs": "0 Atk / 0 Spe"
+    },
+    {
+      "species": "Hariyama",
+      "speciesEs": "Hariyama",
+      "dex": 297,
+      "spriteId": 297,
+      "gender": null,
+      "item": "Toxic Orb",
+      "itemEs": "Toxisfera",
+      "moves": [
+        {
+          "en": "Fake Out",
+          "es": "Sorpresa"
+        },
+        {
+          "en": "Close Combat",
+          "es": "A Bocajarro"
+        },
+        {
+          "en": "Facade",
+          "es": "Imagen"
+        },
+        {
+          "en": "Rock Slide",
+          "es": "Avalancha"
+        }
+      ],
+      "showdown": "Hariyama @ Toxic Orb\nAbility: Guts\nEVs: 252 Atk / 128 Def / 128 SpD\nBrave Nature\nIVs: 0 Spe\n- Fake Out\n- Close Combat\n- Facade\n- Rock Slide",
+      "ability": "Guts",
+      "abilityEs": "Agallas",
+      "evs": "252 Atk / 128 Def / 128 SpD",
+      "nature": "Brave",
+      "natureEs": "Audaz",
+      "ivs": "0 Spe"
+    },
+    {
+      "species": "Cresselia",
+      "speciesEs": "Cresselia",
+      "dex": 488,
+      "spriteId": 488,
+      "gender": null,
+      "item": "Leftovers",
+      "itemEs": "Restos",
+      "moves": [
+        {
+          "en": "Moonblast",
+          "es": "Fuerza Lunar"
+        },
+        {
+          "en": "Calm Mind",
+          "es": "Paz Mental"
+        },
+        {
+          "en": "Moonlight",
+          "es": "Luz Lunar"
+        },
+        {
+          "en": "Trick Room",
+          "es": "Espacio Raro"
+        }
+      ],
+      "showdown": "Cresselia @ Leftovers\nAbility: Levitate\nEVs: 252 HP / 252 Def\nRelaxed Nature\nIVs: 0 Atk / 0 Spe\n- Moonblast\n- Calm Mind\n- Moonlight\n- Trick Room",
+      "ability": "Levitate",
+      "abilityEs": "Levitación",
+      "evs": "252 HP / 252 Def",
+      "nature": "Relaxed",
+      "natureEs": "Plácida",
+      "ivs": "0 Atk / 0 Spe"
+    },
+    {
+      "species": "Ursaring",
+      "speciesEs": "Ursaring",
+      "dex": 217,
+      "spriteId": 217,
+      "gender": null,
+      "item": "Flame Orb",
+      "itemEs": "Llamasfera",
+      "moves": [
+        {
+          "en": "Facade",
+          "es": "Imagen"
+        },
+        {
+          "en": "Earthquake",
+          "es": "Terremoto"
+        },
+        {
+          "en": "Rock Slide",
+          "es": "Avalancha"
+        },
+        {
+          "en": "Protect",
+          "es": "Protección"
+        }
+      ],
+      "showdown": "Ursaring @ Flame Orb\nAbility: Guts\nEVs: 252 HP / 252 Atk\nBrave Nature\nIVs: 0 Spe\n- Facade\n- Earthquake\n- Rock Slide\n- Protect",
+      "ability": "Guts",
+      "abilityEs": "Agallas",
+      "evs": "252 HP / 252 Atk",
+      "nature": "Brave",
+      "natureEs": "Audaz",
+      "ivs": "0 Spe"
     }
   ]
 };

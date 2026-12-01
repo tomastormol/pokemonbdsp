@@ -7,7 +7,7 @@ const BOXES: { box: number; name: string; hint: string }[] = [
   { box: 8, name: "INDIVIDUALES", hint: "1 vs 1 · el primero de cada fila sale de inicio" },
   { box: 9, name: "DOBLES", hint: "2 vs 2 · los dos primeros de cada fila salen de inicio" },
   { box: 10, name: "OTROS", hint: "Equipo propio y Pokémon sueltos" },
-  { box: 11, name: "SLOW FORTRESS", hint: "Mi equipo de dobles · los dos primeros salen de inicio" },
+  { box: 12, name: "TR AGALLAS", hint: "Mi equipo de dobles · los dos primeros salen de inicio" },
   { box: 13, name: "LA MURALLA", hint: "Mi equipo de individuales · el primero sale de inicio" },
 ];
 

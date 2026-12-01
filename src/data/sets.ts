@@ -1331,6 +1331,248 @@ export const SETS: Record<string, PokemonSet[]> = {
       "natureEs": "Audaz",
       "ivs": "0 Spe"
     }
+  ],
+  "mine-slow-fortress": [
+    {
+      "species": "Dusknoir",
+      "speciesEs": "Dusknoir",
+      "dex": 477,
+      "spriteId": 477,
+      "gender": null,
+      "item": "Lum Berry",
+      "itemEs": "Baya Ziuela",
+      "moves": [
+        {
+          "en": "Trick Room",
+          "es": "Espacio Raro"
+        },
+        {
+          "en": "Will-O-Wisp",
+          "es": "Fuego Fatuo"
+        },
+        {
+          "en": "Pain Split",
+          "es": "Divide Dolor"
+        },
+        {
+          "en": "Night Shade",
+          "es": "Tinieblas"
+        }
+      ],
+      "showdown": "Dusknoir @ Lum Berry\nAbility: Pressure\nEVs: 252 HP / 128 Def / 128 SpD\nSassy Nature\nIVs: 0 Atk / 0 Spe\n- Trick Room\n- Will-O-Wisp\n- Pain Split\n- Night Shade",
+      "ability": "Pressure",
+      "abilityEs": "Presión",
+      "evs": "252 HP / 128 Def / 128 SpD",
+      "nature": "Sassy",
+      "natureEs": "Grosera",
+      "ivs": "0 Atk / 0 Spe"
+    },
+    {
+      "species": "Hariyama",
+      "speciesEs": "Hariyama",
+      "dex": 297,
+      "spriteId": 297,
+      "gender": null,
+      "item": "Flame Orb",
+      "itemEs": "Llamasfera",
+      "moves": [
+        {
+          "en": "Fake Out",
+          "es": "Sorpresa"
+        },
+        {
+          "en": "Close Combat",
+          "es": "A Bocajarro"
+        },
+        {
+          "en": "Knock Off",
+          "es": "Desarme"
+        },
+        {
+          "en": "Heavy Slam",
+          "es": "Cuerpo Pesado"
+        }
+      ],
+      "showdown": "Hariyama @ Flame Orb\nAbility: Guts\nEVs: 252 Atk / 128 Def / 128 SpD\nBrave Nature\nIVs: 0 Spe\n- Fake Out\n- Close Combat\n- Knock Off\n- Heavy Slam",
+      "ability": "Guts",
+      "abilityEs": "Agallas",
+      "evs": "252 Atk / 128 Def / 128 SpD",
+      "nature": "Brave",
+      "natureEs": "Audaz",
+      "ivs": "0 Spe"
+    },
+    {
+      "species": "Rhyperior",
+      "speciesEs": "Rhyperior",
+      "dex": 464,
+      "spriteId": 464,
+      "gender": null,
+      "item": "Passho Berry",
+      "itemEs": "Baya Pasio",
+      "moves": [
+        {
+          "en": "Rock Slide",
+          "es": "Avalancha"
+        },
+        {
+          "en": "Drill Run",
+          "es": "Taladradora"
+        },
+        {
+          "en": "Megahorn",
+          "es": "Megacuerno"
+        },
+        {
+          "en": "Protect",
+          "es": "Protección"
+        }
+      ],
+      "showdown": "Rhyperior @ Passho Berry\nAbility: Solid Rock\nEVs: 252 HP / 252 Atk / 4 SpD\nBrave Nature\nIVs: 0 Spe\n- Rock Slide\n- Drill Run\n- Megahorn\n- Protect",
+      "ability": "Solid Rock",
+      "abilityEs": "Roca Sólida",
+      "evs": "252 HP / 252 Atk / 4 SpD",
+      "nature": "Brave",
+      "natureEs": "Audaz",
+      "ivs": "0 Spe"
+    },
+    {
+      "species": "Slowking",
+      "speciesEs": "Slowking",
+      "dex": 199,
+      "spriteId": 199,
+      "gender": null,
+      "item": "Sitrus Berry",
+      "itemEs": "Baya Zidra",
+      "moves": [
+        {
+          "en": "Trick Room",
+          "es": "Espacio Raro"
+        },
+        {
+          "en": "Scald",
+          "es": "Escaldar"
+        },
+        {
+          "en": "Psychic",
+          "es": "Psíquico"
+        },
+        {
+          "en": "Protect",
+          "es": "Protección"
+        }
+      ],
+      "showdown": "Slowking @ Sitrus Berry\nAbility: Regenerator\nEVs: 252 HP / 252 SpA / 4 SpD\nQuiet Nature\nIVs: 0 Atk / 0 Spe\n- Trick Room\n- Scald\n- Psychic\n- Protect",
+      "ability": "Regenerator",
+      "abilityEs": "Regeneración",
+      "evs": "252 HP / 252 SpA / 4 SpD",
+      "nature": "Quiet",
+      "natureEs": "Mansa",
+      "ivs": "0 Atk / 0 Spe"
+    }
+  ],
+  "mine-la-muralla": [
+    {
+      "species": "Togekiss",
+      "speciesEs": "Togekiss",
+      "dex": 468,
+      "spriteId": 468,
+      "gender": null,
+      "item": "Leftovers",
+      "itemEs": "Restos",
+      "moves": [
+        {
+          "en": "Thunder Wave",
+          "es": "Onda Trueno"
+        },
+        {
+          "en": "Air Slash",
+          "es": "Tajo Aéreo"
+        },
+        {
+          "en": "Nasty Plot",
+          "es": "Maquinación"
+        },
+        {
+          "en": "Roost",
+          "es": "Respiro"
+        }
+      ],
+      "showdown": "Togekiss @ Leftovers\nAbility: Serene Grace\nEVs: 252 HP / 4 Def / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Thunder Wave\n- Air Slash\n- Nasty Plot\n- Roost",
+      "ability": "Serene Grace",
+      "abilityEs": "Dicha",
+      "evs": "252 HP / 4 Def / 252 Spe",
+      "nature": "Timid",
+      "natureEs": "Miedosa",
+      "ivs": "0 Atk"
+    },
+    {
+      "species": "Cresselia",
+      "speciesEs": "Cresselia",
+      "dex": 488,
+      "spriteId": 488,
+      "gender": null,
+      "item": "Lum Berry",
+      "itemEs": "Baya Ziuela",
+      "moves": [
+        {
+          "en": "Calm Mind",
+          "es": "Paz Mental"
+        },
+        {
+          "en": "Moonlight",
+          "es": "Luz Lunar"
+        },
+        {
+          "en": "Psychic",
+          "es": "Psíquico"
+        },
+        {
+          "en": "Moonblast",
+          "es": "Fuerza Lunar"
+        }
+      ],
+      "showdown": "Cresselia @ Lum Berry\nAbility: Levitate\nEVs: 252 HP / 252 Def / 4 SpD\nBold Nature\nIVs: 0 Atk\n- Calm Mind\n- Moonlight\n- Psychic\n- Moonblast",
+      "ability": "Levitate",
+      "abilityEs": "Levitación",
+      "evs": "252 HP / 252 Def / 4 SpD",
+      "nature": "Bold",
+      "natureEs": "Osada",
+      "ivs": "0 Atk"
+    },
+    {
+      "species": "Heatran",
+      "speciesEs": "Heatran",
+      "dex": 485,
+      "spriteId": 485,
+      "gender": null,
+      "item": "Choice Scarf",
+      "itemEs": "Pañuelo Elección",
+      "moves": [
+        {
+          "en": "Flamethrower",
+          "es": "Lanzallamas"
+        },
+        {
+          "en": "Earth Power",
+          "es": "Tierra Viva"
+        },
+        {
+          "en": "Flash Cannon",
+          "es": "Cañón Resplandor"
+        },
+        {
+          "en": "Dark Pulse",
+          "es": "Pulso Umbrío"
+        }
+      ],
+      "showdown": "Heatran @ Choice Scarf\nAbility: Flash Fire\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Flamethrower\n- Earth Power\n- Flash Cannon\n- Dark Pulse",
+      "ability": "Flash Fire",
+      "abilityEs": "Absorbe Fuego",
+      "evs": "252 SpA / 4 SpD / 252 Spe",
+      "nature": "Timid",
+      "natureEs": "Miedosa",
+      "ivs": "0 Atk"
+    }
   ]
 };
 

@@ -674,7 +674,139 @@ export const TEAMS: Team[] = [
     ],
     dangers: ["Sin récord comprobado.", "Estallido pierde potencia si Torkoal no tiene toda la vida."],
   },
+  // ───────────────────────── MIS EQUIPOS ─────────────────────────
+  {
+    id: "mine-slow-fortress",
+    format: "doubles",
+    custom: true,
+    rank: 0,
+    name: "The Slow Fortress",
+    wins: null,
+    style: "Espacio Raro con dos activadores, resistencia y atacantes muy lentos",
+    difficulty: "Media",
+    author: "Tomas",
+    leads: 2,
+    box: 11,
+    row: 1,
+    summary: "Dusknoir y Slowking ponen Espacio Raro; Hariyama controla con Sorpresa y Rhyperior destroza.",
+    guide: [
+      {
+        title: "Principios",
+        items: [
+          "Resistencia: sobrevivir al primer turno incluso en enfrentamientos desfavorables.",
+          "Control: imponer Espacio Raro y decidir el ritmo del combate.",
+          "Potencia: Pokémon muy lentos con un daño brutal.",
+          "Autosuficiencia: dos Pokémon que ponen Espacio Raro; si cae Dusknoir, no se pierde la estrategia.",
+        ],
+      },
+      {
+        title: "Primer turno habitual",
+        items: [
+          "Dusknoir: Espacio Raro. Es tipo Fantasma, así que la Sorpresa del rival no le afecta.",
+          "Hariyama: Sorpresa contra el rival que más amenace a Dusknoir. Al final del turno la Llamasfera activa Agallas.",
+        ],
+      },
+      {
+        title: "Dusknoir · el guardián",
+        items: [
+          "Fuego Fatuo quema a los atacantes físicos y reduce a la mitad su daño.",
+          "Divide Dolor aprovecha los PS altos del rival para curarse: Dusknoir tiene pocos PS pero defensas excelentes.",
+          "Tinieblas hace 50 PS fijos en la Torre.",
+        ],
+      },
+      {
+        title: "Hariyama · el protector",
+        items: [
+          "Resiste Siniestro, una debilidad de Dusknoir, y le quita de encima a esos rivales con A Bocajarro.",
+          "Desarme contra Psíquico y Fantasma; Cuerpo Pesado contra Hada.",
+        ],
+      },
+      {
+        title: "Rhyperior · el destructor",
+        items: [
+          "Avalancha golpea a los dos rivales y, como bajo Espacio Raro ataca primero, puede hacerles retroceder.",
+          "Taladradora en lugar de Terremoto para no golpear a tus compañeros. Megacuerno contra Planta y Psíquico.",
+          "Roca Sólida reduce un 25% el daño supereficaz y la Baya Pasio aguanta un ataque de Agua muy fuerte.",
+          "No lo expongas a propósito a ataques de Agua o Planta: es débil ×4 a ambos.",
+        ],
+      },
+      {
+        title: "Slowking · el estratega",
+        items: [
+          "Segundo Pokémon que pone Espacio Raro: si cae Dusknoir o se acaba el efecto, lo vuelve a poner.",
+          "Regeneración le cura un tercio de sus PS cada vez que lo retiras.",
+          "Resiste Agua, Hielo, Acero y Lucha, cuatro tipos que amenazan a Rhyperior.",
+        ],
+      },
+      {
+        title: "Velocidad a nivel 50 (más lento = antes bajo Espacio Raro)",
+        items: ["Slowking 31", "Rhyperior 40", "Dusknoir 45", "Hariyama 49"],
+      },
+    ],
+    dangers: [
+      "Nunca uséis Espacio Raro los dos en el mismo turno ni con el efecto activo: el segundo lo cancela.",
+      "Planta es la mayor debilidad: Rhyperior ×4 y Slowking ×2.",
+      "Fantasma y Siniestro amenazan a Dusknoir y a Slowking.",
+      "No hay ninguna resistencia natural a Hada (usa Cuerpo Pesado).",
+      "Mofa puede impedir Espacio Raro.",
+    ],
+  },
+  {
+    id: "mine-la-muralla",
+    format: "singles",
+    custom: true,
+    rank: 0,
+    name: "La Muralla",
+    wins: null,
+    style: "Parálisis, retroceso y mejoras aguantando",
+    difficulty: "Media",
+    author: "Tomas",
+    leads: 1,
+    box: 13,
+    row: 1,
+    summary: "Togekiss paraliza y hace retroceder, Cresselia gana por desgaste y Heatran se encarga de los Acero.",
+    guide: [
+      {
+        title: "Togekiss · el que controla (inicio)",
+        items: [
+          "Primero Onda Trueno: paralizado, el rival va a la mitad de velocidad y Togekiss siempre se mueve antes.",
+          "Después Tajo Aéreo: con Dicha hace retroceder el 60% de las veces, y la parálisis añade un 25% de que el rival no se mueva.",
+          "Maquinación solo cuando el rival ya esté paralizado y no pueda hacerte mucho daño. Respiro para curarte.",
+        ],
+      },
+      {
+        title: "Cresselia · la fortaleza",
+        items: [
+          "Paz Mental varias veces, Luz Lunar para curarte y Psíquico o Fuerza Lunar para atacar.",
+          "La Baya Ziuela la protege una vez de quemaduras, sueño o toxina.",
+        ],
+      },
+      {
+        title: "Heatran · el plan B",
+        items: [
+          "Entra contra lo que Togekiss y Cresselia no pueden, sobre todo los tipo Acero.",
+          "Rápido gracias al Pañuelo Elección: te bloquea en el ataque que elijas.",
+        ],
+      },
+      {
+        title: "Por qué encajan",
+        items: [
+          "Togekiss y Cresselia son inmunes a Tierra y resisten Lucha, las debilidades de Heatran.",
+          "Heatran resiste o es inmune a Acero, Roca, Hielo y Veneno, las debilidades de Togekiss.",
+          "Togekiss resiste Siniestro, la debilidad de Cresselia.",
+        ],
+      },
+    ],
+    dangers: [
+      "Onda Trueno no afecta a los tipo Eléctrico ni Tierra.",
+      "Mofa impide Onda Trueno, Maquinación, Paz Mental y las curas.",
+      "Ignorante, Niebla y Rugido anulan tus mejoras: contra Quagsire o Clefable, mejor Heatran.",
+      "Avalancha puede hacer retroceder a Togekiss y le pega fuerte.",
+    ],
+  },
 ];
 
-export const byFormat = (format: Team["format"]) => TEAMS.filter((t) => t.format === format);
+export const byFormat = (format: Team["format"]) => TEAMS.filter((t) => t.format === format && !t.custom);
+export const customTeams = (format?: Team["format"]) =>
+  TEAMS.filter((t) => t.custom && (!format || t.format === format));
 export const findTeam = (id: string) => TEAMS.find((t) => t.id === id);

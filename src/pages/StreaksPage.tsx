@@ -5,10 +5,11 @@ import { isValidData, useStreaks } from "../data/streaks";
 import { Sprite, formatWins } from "../components/ui";
 
 const GROUPS = [
-  { format: "singles", label: "Individuales" },
-  { format: "doubles", label: "Dobles" },
-  { format: "other", label: "Otros" },
-] as const;
+  { key: "mine", label: "Mis equipos", teams: TEAMS.filter((t) => t.custom) },
+  { key: "singles", label: "Individuales", teams: TEAMS.filter((t) => t.format === "singles" && !t.custom) },
+  { key: "doubles", label: "Dobles", teams: TEAMS.filter((t) => t.format === "doubles" && !t.custom) },
+  { key: "other", label: "Otros", teams: TEAMS.filter((t) => t.format === "other" && !t.custom) },
+];
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
@@ -17,12 +18,14 @@ const teamLabel = (id: string) => {
   const t = findTeam(id);
   if (!t) return id;
   const f = t.format === "singles" ? "Individuales" : t.format === "doubles" ? "Dobles" : "Otros";
+  if (t.custom) return `Mi equipo · ${f} · ${t.name}`;
   return `${f}${t.format === "other" ? "" : ` · TOP ${t.rank}`} · ${t.name}`;
 };
 
 export function StreaksPage() {
   const s = useStreaks();
-  const teamId = s.data.selectedTeam && findTeam(s.data.selectedTeam) ? s.data.selectedTeam : TEAMS[0].id;
+  const fallback = TEAMS.find((t) => t.custom)?.id ?? TEAMS[0].id;
+  const teamId = s.data.selectedTeam && findTeam(s.data.selectedTeam) ? s.data.selectedTeam : fallback;
   const team = findTeam(teamId)!;
   const stats = s.statsFor(teamId);
   const [losing, setLosing] = useState(false);
@@ -75,10 +78,10 @@ export function StreaksPage() {
       <section className="card">
         <h2>Equipo</h2>
         {GROUPS.map((g) => (
-          <div key={g.format} className="team-picker">
+          <div key={g.key} className="team-picker">
             <span className="muted small">{g.label}</span>
             <div className="picker-row">
-              {TEAMS.filter((t) => t.format === g.format).map((t) => {
+              {g.teams.map((t) => {
                 const cur = s.statsFor(t.id).current;
                 return (
                   <button
@@ -91,7 +94,9 @@ export function StreaksPage() {
                     }}
                     aria-pressed={t.id === teamId}
                   >
-                    <span className="pick-label">{t.format === "other" ? t.name : `TOP ${t.rank}`}</span>
+                    <span className="pick-label">
+                      {t.custom || t.format === "other" ? t.name : `TOP ${t.rank}`}
+                    </span>
                     {cur > 0 && <span className="pick-badge">{cur}</span>}
                   </button>
                 );

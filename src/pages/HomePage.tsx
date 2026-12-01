@@ -7,6 +7,8 @@ const BOXES: { box: number; name: string; hint: string }[] = [
   { box: 8, name: "INDIVIDUALES", hint: "1 vs 1 · el primero de cada fila sale de inicio" },
   { box: 9, name: "DOBLES", hint: "2 vs 2 · los dos primeros de cada fila salen de inicio" },
   { box: 10, name: "OTROS", hint: "Equipo propio y Pokémon sueltos" },
+  { box: 11, name: "SLOW FORTRESS", hint: "Mi equipo de dobles · los dos primeros salen de inicio" },
+  { box: 13, name: "LA MURALLA", hint: "Mi equipo de individuales · el primero sale de inicio" },
 ];
 
 function TeamRow({ team }: { team: Team }) {
@@ -23,10 +25,10 @@ function TeamRow({ team }: { team: Team }) {
       </span>
       <span className="row-info">
         <strong>
-          {team.format === "other" ? "" : `TOP ${team.rank} · `}
+          {team.custom ? "Mi equipo · " : team.format === "other" ? "" : `TOP ${team.rank} · `}
           {team.name}
         </strong>
-        <span className="muted small">{formatWins(team.wins)}</span>
+        <span className="muted small">{team.custom ? "Equipo propio" : formatWins(team.wins)}</span>
       </span>
       <span className="chev" aria-hidden>
         ›

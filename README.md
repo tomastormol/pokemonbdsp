@@ -39,7 +39,7 @@ La navegación usa `#/...` y rutas relativas, así que funciona con cualquier no
 
 | Qué cambiar | Archivo |
 | --- | --- |
-| Textos de cada equipo (cómo jugar, peligros, caja/fila) | `src/data/teams.ts` |
+| Textos de cada equipo (cómo jugar, peligros, caja/fila); los propios llevan `custom: true` | `src/data/teams.ts` |
 | Sets de los Pokémon (objeto, EVs, movimientos…) | `src/data/sets.ts` |
 | Mecánicas, reglas de oro, orden de prueba y fuentes | `src/data/mechanics.ts` |
 | Contador de rachas (lógica y almacenamiento) | `src/data/streaks.ts` |

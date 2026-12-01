@@ -28,10 +28,10 @@ export function TeamPage({ id }: { id: string }) {
       <section className="hero">
         <p className="eyebrow">
           {team.format === "singles" ? "Individuales" : team.format === "doubles" ? "Dobles" : "Otros"}
-          {team.format !== "other" && ` · TOP ${team.rank}`}
+          {team.custom ? " · Mi equipo" : team.format !== "other" && ` · TOP ${team.rank}`}
         </p>
         <h1>{team.name}</h1>
-        <p className="wins big">{formatWins(team.wins)}</p>
+        {!team.custom && <p className="wins big">{formatWins(team.wins)}</p>}
         <div className="chips">
           <span className="chip">Caja {team.box} · fila {team.row}</span>
           <span className="chip">Dificultad: {team.difficulty}</span>

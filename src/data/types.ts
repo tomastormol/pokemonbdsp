@@ -47,4 +47,6 @@ export interface Team {
   summary: string;
   guide: GuideBlock[];
   dangers: string[];
+  /** Equipo propio (no viene de la guía de récords). */
+  custom?: boolean;
 }

@@ -636,3 +636,13 @@ li + li {
   gap: 10px;
   margin: 8px 0;
 }
+
+/* Mis equipos */
+.section-title {
+  margin: 8px 0 10px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+.team-card.mine {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}

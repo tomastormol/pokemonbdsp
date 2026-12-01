@@ -5,6 +5,7 @@ import { TeamPage } from "./pages/TeamPage";
 import { MechanicsPage } from "./pages/MechanicsPage";
 import { RulesPage } from "./pages/RulesPage";
 import { StreaksPage } from "./pages/StreaksPage";
+import { findTeam } from "./data/teams";
 
 const NAV = [
   { hash: "#/", label: "Mi partida", short: "Partida" },
@@ -36,7 +37,8 @@ export default function App() {
   let active = "#/";
   if (parts[0] === "equipo" && parts[1]) {
     page = <TeamPage id={parts[1]} />;
-    active = parts[1].startsWith("singles") ? "#/individuales" : parts[1].startsWith("doubles") ? "#/dobles" : "#/";
+    const f = findTeam(parts[1])?.format;
+    active = f === "singles" ? "#/individuales" : f === "doubles" ? "#/dobles" : "#/";
   } else if (parts[0] === "individuales") {
     page = <TeamListPage format="singles" />;
     active = "#/individuales";

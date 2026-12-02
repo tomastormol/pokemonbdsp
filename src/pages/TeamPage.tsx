@@ -70,6 +70,44 @@ export function TeamPage({ id }: { id: string }) {
         ))}
       </div>
 
+      {team.alternates && SETS[team.alternates.key] && (
+        <section className="card">
+          <h2>{team.alternates.title}</h2>
+          <p className="muted small">{team.alternates.note}</p>
+          <div className="mon-grid">
+            {SETS[team.alternates.key].map((s, i) => (
+              <PokemonCard key={i} set={s} role="Alternativa" />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {team.switchTable && (
+        <section className="card">
+          <h2>Qué sacar contra cada ataque</h2>
+          <table className="table switch-table">
+            <thead>
+              <tr>
+                <th>Si el rival usa…</th>
+                <th>Cambia a…</th>
+                <th>Por qué</th>
+              </tr>
+            </thead>
+            <tbody>
+              {team.switchTable.map((r) => (
+                <tr key={r.attack}>
+                  <th scope="row">{r.attack}</th>
+                  <td>
+                    <strong>{r.to}</strong>
+                  </td>
+                  <td className="small">{r.why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
       <section className="card">
         <h2>Cómo jugarlo</h2>
         {team.guide.map((g) => (

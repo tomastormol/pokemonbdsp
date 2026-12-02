@@ -799,6 +799,83 @@ export const TEAMS: Team[] = [
       "Avalancha puede hacer retroceder a Togekiss y le pega fuerte.",
     ],
   },
+  {
+    id: "mine-inmunidades",
+    format: "singles",
+    custom: true,
+    rank: 0,
+    name: "Inmunidades",
+    wins: null,
+    style: "Cambiar al Pokémon inmune al ataque que viene, entrar sin recibir daño y atacar o prepararse",
+    difficulty: "Media",
+    author: "Tomas",
+    leads: 1,
+    box: 14,
+    row: 1,
+    summary: "Cada debilidad de un Pokémon la cubre una inmunidad de otro: Gliscor, Vaporeon y Rotom Calor entran gratis y castigan.",
+    switchTable: [
+      { attack: "Eléctrico", to: "Gliscor", why: "Inmune (tipo Tierra). Responde con Terremoto, supereficaz" },
+      { attack: "Tierra", to: "Gliscor o Rotom Calor", why: "Los dos son inmunes (Volador y Levitación)" },
+      { attack: "Agua", to: "Vaporeon", why: "Inmune con Absorbe Agua, y además se cura" },
+      { attack: "Hielo", to: "Rotom Calor", why: "Lo resiste. Gliscor es débil ×4: sácalo YA" },
+      { attack: "Planta", to: "Rotom Calor", why: "Lo resiste ×¼. Vaporeon es débil" },
+      { attack: "Fuego", to: "Vaporeon", why: "Lo resiste; Rotom Calor también" },
+      { attack: "Lucha", to: "Gliscor", why: "Lo resiste" },
+      { attack: "Veneno", to: "Gliscor", why: "Lo resiste, y con Antídoto no le afecta el envenenamiento" },
+      { attack: "Bicho / Hada / Acero", to: "Rotom Calor", why: "Los resiste (Fuego)" },
+      { attack: "Roca", to: "Vaporeon", why: "Nadie lo resiste; Vaporeon es quien mejor lo aguanta" },
+      { attack: "Siniestro / Fantasma", to: "Vaporeon", why: "Nadie lo resiste; Vaporeon aguanta y se cura con Deseo" },
+      { attack: "Paz Mental, Danza Dragón y otras mejoras", to: "Vaporeon", why: "Niebla borra todas las mejoras del rival" },
+    ],
+    alternates: {
+      key: "mine-inmunidades-alt",
+      title: "Alternativas a Rotom Calor (caja 14, fila 2)",
+      note: "Llevan objetos distintos a los de Gliscor y Vaporeon, así que puedes cambiarlas por Rotom sin repetir objeto.",
+    },
+    guide: [
+      {
+        title: "La regla del equipo",
+        items: [
+          "No se trata de aguantar golpes, sino de no recibirlos: cuando sepas qué ataque viene, cambia al Pokémon inmune.",
+          "El que entra llega con toda la vida y puede atacar o prepararse en el turno siguiente.",
+          "Mira la tabla de arriba antes de cada turno.",
+        ],
+      },
+      {
+        title: "Gliscor (inicio)",
+        items: [
+          "Antídoto: el veneno de su Toxisfera le cura cada turno en lugar de dañarle, y no le pueden dormir, quemar ni paralizar.",
+          "Contra rivales Eléctricos o de Tierra entra gratis, usa Danza Espada y barre con Terremoto.",
+          "Colmillo Hielo cubre Dragón, Volador y Planta. Respiro para curarse.",
+          "Débil ×4 a Hielo y débil a Agua: ante esos ataques, cambia.",
+        ],
+      },
+      {
+        title: "Vaporeon",
+        items: [
+          "Absorbe Agua: los ataques de Agua le curan en lugar de dañarle.",
+          "Niebla borra todas las mejoras de los dos Pokémon: es la respuesta a los Raikou con Paz Mental.",
+          "Deseo cura la mitad de su vida al turno siguiente, a ella o a quien entre en su lugar.",
+          "Escaldar puede quemar a los atacantes físicos.",
+        ],
+      },
+      {
+        title: "Rotom Calor",
+        items: [
+          "Levitación le hace inmune a Tierra. Solo es débil a Agua (Vaporeon es inmune) y a Roca.",
+          "Con Gafas Elección pega muy fuerte, pero se queda bloqueado en el ataque que elija hasta que cambie.",
+          "Voltiocambio ataca y cambia a otro en el mismo turno: perfecto para ir al Pokémon inmune.",
+          "Bola Sombra cubre a los tipo Fantasma y Psíquico.",
+        ],
+      },
+    ],
+    dangers: [
+      "Nadie resiste Siniestro, Fantasma ni Roca.",
+      "Un rival con Hielo y Tierra a la vez complica a Gliscor.",
+      "Un rival con Agua y Eléctrico a la vez obliga a adivinar cuál va a usar.",
+      "Cada cambio que falles, el que entra recibe un golpe supereficaz: si dudas, cambia al que mejor lo aguante.",
+    ],
+  },
 ];
 
 export const byFormat = (format: Team["format"]) => TEAMS.filter((t) => t.format === format && !t.custom);

@@ -1573,6 +1573,177 @@ export const SETS: Record<string, PokemonSet[]> = {
       "natureEs": "Audaz",
       "ivs": "0 Spe"
     }
+  ],
+  "mine-inmunidades": [
+    {
+      "species": "Gliscor",
+      "speciesEs": "Gliscor",
+      "dex": 472,
+      "spriteId": 472,
+      "gender": null,
+      "item": "Toxic Orb",
+      "itemEs": "Toxisfera",
+      "moves": [
+        {
+          "en": "Swords Dance",
+          "es": "Danza Espada"
+        },
+        {
+          "en": "Earthquake",
+          "es": "Terremoto"
+        },
+        {
+          "en": "Ice Fang",
+          "es": "Colmillo Hielo"
+        },
+        {
+          "en": "Roost",
+          "es": "Respiro"
+        }
+      ],
+      "showdown": "Gliscor @ Toxic Orb\nAbility: Poison Heal\nEVs: 252 HP / 252 Atk / 4 Def\nAdamant Nature\n- Swords Dance\n- Earthquake\n- Ice Fang\n- Roost",
+      "ability": "Poison Heal",
+      "abilityEs": "Antídoto",
+      "evs": "252 HP / 252 Atk / 4 Def",
+      "nature": "Adamant",
+      "natureEs": "Firme"
+    },
+    {
+      "species": "Vaporeon",
+      "speciesEs": "Vaporeon",
+      "dex": 134,
+      "spriteId": 134,
+      "gender": null,
+      "item": "Leftovers",
+      "itemEs": "Restos",
+      "moves": [
+        {
+          "en": "Scald",
+          "es": "Escaldar"
+        },
+        {
+          "en": "Ice Beam",
+          "es": "Rayo Hielo"
+        },
+        {
+          "en": "Wish",
+          "es": "Deseo"
+        },
+        {
+          "en": "Haze",
+          "es": "Niebla"
+        }
+      ],
+      "showdown": "Vaporeon @ Leftovers\nAbility: Water Absorb\nEVs: 252 HP / 252 Def / 4 SpD\nBold Nature\nIVs: 0 Atk\n- Scald\n- Ice Beam\n- Wish\n- Haze",
+      "ability": "Water Absorb",
+      "abilityEs": "Absorbe Agua",
+      "evs": "252 HP / 252 Def / 4 SpD",
+      "nature": "Bold",
+      "natureEs": "Osada",
+      "ivs": "0 Atk"
+    },
+    {
+      "species": "Rotom-Heat",
+      "speciesEs": "Rotom Calor",
+      "dex": 479,
+      "spriteId": 10008,
+      "gender": null,
+      "item": "Choice Specs",
+      "itemEs": "Gafas Elección",
+      "moves": [
+        {
+          "en": "Flamethrower",
+          "es": "Lanzallamas"
+        },
+        {
+          "en": "Thunderbolt",
+          "es": "Rayo"
+        },
+        {
+          "en": "Volt Switch",
+          "es": "Voltiocambio"
+        },
+        {
+          "en": "Shadow Ball",
+          "es": "Bola Sombra"
+        }
+      ],
+      "showdown": "Rotom-Heat @ Choice Specs\nAbility: Levitate\nEVs: 4 HP / 252 SpA / 252 Spe\nModest Nature\nIVs: 0 Atk\n- Flamethrower\n- Thunderbolt\n- Volt Switch\n- Shadow Ball",
+      "ability": "Levitate",
+      "abilityEs": "Levitación",
+      "evs": "4 HP / 252 SpA / 252 Spe",
+      "nature": "Modest",
+      "natureEs": "Modesta",
+      "ivs": "0 Atk"
+    }
+  ],
+  "mine-inmunidades-alt": [
+    {
+      "species": "Arcanine",
+      "speciesEs": "Arcanine",
+      "dex": 59,
+      "spriteId": 59,
+      "gender": null,
+      "item": "Choice Band",
+      "itemEs": "Cinta Elección",
+      "moves": [
+        {
+          "en": "Flare Blitz",
+          "es": "Envite Ígneo"
+        },
+        {
+          "en": "Extreme Speed",
+          "es": "Veloc. Extrema"
+        },
+        {
+          "en": "Close Combat",
+          "es": "A Bocajarro"
+        },
+        {
+          "en": "Crunch",
+          "es": "Triturar"
+        }
+      ],
+      "showdown": "Arcanine @ Choice Band\nAbility: Intimidate\nEVs: 4 HP / 252 Atk / 252 Spe\nAdamant Nature\n- Flare Blitz\n- Extreme Speed\n- Close Combat\n- Crunch",
+      "ability": "Intimidate",
+      "abilityEs": "Intimidación",
+      "evs": "4 HP / 252 Atk / 252 Spe",
+      "nature": "Adamant",
+      "natureEs": "Firme"
+    },
+    {
+      "species": "Metagross",
+      "speciesEs": "Metagross",
+      "dex": 376,
+      "spriteId": 376,
+      "gender": null,
+      "item": "Life Orb",
+      "itemEs": "Vidasfera",
+      "moves": [
+        {
+          "en": "Meteor Mash",
+          "es": "Puño Meteoro"
+        },
+        {
+          "en": "Zen Headbutt",
+          "es": "Cabezazo Zen"
+        },
+        {
+          "en": "Earthquake",
+          "es": "Terremoto"
+        },
+        {
+          "en": "Bullet Punch",
+          "es": "Puño Bala"
+        }
+      ],
+      "showdown": "Metagross @ Life Orb\nAbility: Clear Body\nEVs: 252 HP / 252 Atk / 4 SpD\nAdamant Nature\n- Meteor Mash\n- Zen Headbutt\n- Earthquake\n- Bullet Punch",
+      "ability": "Clear Body",
+      "abilityEs": "Cuerpo Puro",
+      "evs": "252 HP / 252 Atk / 4 SpD",
+      "nature": "Adamant",
+      "natureEs": "Firme"
+    }
   ]
 };
 

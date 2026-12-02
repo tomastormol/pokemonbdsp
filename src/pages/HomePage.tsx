@@ -9,6 +9,7 @@ const BOXES: { box: number; name: string; hint: string }[] = [
   { box: 10, name: "OTROS", hint: "Equipo propio y Pokémon sueltos" },
   { box: 12, name: "TR AGALLAS", hint: "Mi equipo de dobles · los dos primeros salen de inicio" },
   { box: 13, name: "LA MURALLA", hint: "Mi equipo de individuales · el primero sale de inicio" },
+  { box: 14, name: "INMUNIDADES", hint: "Mi equipo de individuales · fila 2: Arcanine y Metagross, alternativas a Rotom" },
 ];
 
 function TeamRow({ team }: { team: Team }) {

@@ -39,7 +39,7 @@ export function CopyButton({ text, label = "Copiar set" }: { text: string; label
 export const formatWins = (wins: number | null) =>
   wins === null ? "Sin récord" : `${String(wins).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} victorias`;
 
-export function PokemonCard({ set, role }: { set: PokemonSet; role: "Inicio" | "Reserva" }) {
+export function PokemonCard({ set, role }: { set: PokemonSet; role: "Inicio" | "Reserva" | "Alternativa" }) {
   return (
     <article className="card mon">
       <header className="mon-head">

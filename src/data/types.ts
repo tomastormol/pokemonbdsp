@@ -49,4 +49,8 @@ export interface Team {
   dangers: string[];
   /** Equipo propio (no viene de la guía de récords). */
   custom?: boolean;
+  /** Tabla rápida: contra qué ataque, a quién cambiar y por qué. */
+  switchTable?: { attack: string; to: string; why: string }[];
+  /** Clave en SETS de Pokémon alternativos guardados junto al equipo. */
+  alternates?: { key: string; title: string; note: string };
 }

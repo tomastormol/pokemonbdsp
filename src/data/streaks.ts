@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 /** Una racha: empieza con la primera victoria y termina con una derrota. */
 export interface Run {
@@ -8,23 +8,27 @@ export interface Run {
   end?: string; // ISO; sin valor = racha en curso
   wins: number;
   note?: string;
+  /** Última modificación (ISO). Sirve para fusionar datos de varios dispositivos. */
+  u?: string;
 }
 
 export interface StreakData {
   version: 1;
   runs: Run[];
+  /** Ids de rachas borradas, para que el borrado también llegue a los otros dispositivos. */
+  deleted?: string[];
   selectedTeam?: string;
 }
 
 const KEY = "torre-bdsp-rachas-v1";
-const EMPTY: StreakData = { version: 1, runs: [] };
+const EMPTY: StreakData = { version: 1, runs: [], deleted: [] };
 
 function load(): StreakData {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
     const parsed = JSON.parse(raw) as StreakData;
-    return Array.isArray(parsed.runs) ? parsed : EMPTY;
+    return Array.isArray(parsed.runs) ? { deleted: [], ...parsed } : EMPTY;
   } catch {
     return EMPTY;
   }
@@ -38,7 +42,80 @@ function save(data: StreakData) {
   }
 }
 
+// ── Almacén compartido por toda la web ──────────────────────────────
+let state: StreakData = load();
+const listeners = new Set<() => void>();
+let onLocalChange: (() => void) | null = null;
+
+export function getStreakData() {
+  return state;
+}
+
+/** Cambia los datos. Si `fromSync` es falso, avisa al sincronizador para que los suba. */
+export function setStreakData(next: StreakData, fromSync = false) {
+  state = next;
+  save(next);
+  listeners.forEach((l) => l());
+  if (!fromSync) onLocalChange?.();
+}
+
+export function setLocalChangeHandler(fn: (() => void) | null) {
+  onLocalChange = fn;
+}
+
+function subscribe(l: () => void) {
+  listeners.add(l);
+  return () => listeners.delete(l);
+}
+
+// Sincroniza si la web está abierta en otra pestaña del mismo navegador.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => {
+    if (e.key === KEY) {
+      state = load();
+      listeners.forEach((l) => l());
+    }
+  });
+}
+
+/** Junta los datos de dos dispositivos sin perder rachas: gana la versión modificada más tarde. */
+export function mergeData(local: StreakData, remote: StreakData): StreakData {
+  const deleted = new Set([...(local.deleted ?? []), ...(remote.deleted ?? [])]);
+  const byId = new Map<string, Run>();
+  for (const r of [...(remote.runs ?? []), ...(local.runs ?? [])]) {
+    if (deleted.has(r.id)) continue;
+    const prev = byId.get(r.id);
+    const stamp = (x: Run) => x.u ?? x.end ?? x.start;
+    if (!prev || stamp(r) > stamp(prev)) byId.set(r.id, r);
+  }
+  // Solo puede haber una racha en curso por equipo: si hay varias (apuntadas en dos dispositivos
+  // a la vez), sigue la modificada más tarde y las demás se dan por cerradas.
+  const runs = [...byId.values()].sort((a, b) => a.start.localeCompare(b.start));
+  const stampOf = (x: Run) => x.u ?? x.start;
+  const activeByTeam = new Map<string, Run>();
+  for (const r of runs) {
+    if (r.end) continue;
+    const prev = activeByTeam.get(r.teamId);
+    if (!prev || stampOf(r) > stampOf(prev)) activeByTeam.set(r.teamId, r);
+  }
+  for (let i = 0; i < runs.length; i++) {
+    const r = runs[i];
+    if (!r.end && activeByTeam.get(r.teamId) !== r) runs[i] = { ...r, end: stampOf(r) };
+  }
+  return { version: 1, runs, deleted: [...deleted], selectedTeam: local.selectedTeam };
+}
+
+export function sameRuns(a: StreakData, b: StreakData) {
+  const key = (d: StreakData) =>
+    JSON.stringify([
+      [...d.runs].sort((x, y) => x.id.localeCompare(y.id)),
+      [...(d.deleted ?? [])].sort(),
+    ]);
+  return key(a) === key(b);
+}
+
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+const now = () => new Date().toISOString();
 
 export function isValidData(x: unknown): x is StreakData {
   if (!x || typeof x !== "object") return false;
@@ -50,57 +127,50 @@ export function isValidData(x: unknown): x is StreakData {
 }
 
 export function useStreaks() {
-  const [data, setData] = useState<StreakData>(load);
+  const data = useSyncExternalStore(subscribe, getStreakData);
 
-  // Sincroniza si la web está abierta en otra pestaña.
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === KEY) setData(load());
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
-
-  const update = useCallback((fn: (d: StreakData) => StreakData) => {
-    setData((prev) => {
-      const next = fn(prev);
-      save(next);
-      return next;
-    });
-  }, []);
+  const update = useCallback((fn: (d: StreakData) => StreakData) => setStreakData(fn(getStreakData())), []);
 
   const active = useCallback((teamId: string) => data.runs.find((r) => r.teamId === teamId && !r.end), [data]);
 
   const addWin = (teamId: string) =>
     update((d) => {
       const cur = d.runs.find((r) => r.teamId === teamId && !r.end);
-      if (cur) return { ...d, runs: d.runs.map((r) => (r === cur ? { ...r, wins: r.wins + 1 } : r)) };
-      return { ...d, runs: [...d.runs, { id: newId(), teamId, start: new Date().toISOString(), wins: 1 }] };
+      if (cur) return { ...d, runs: d.runs.map((r) => (r === cur ? { ...r, wins: r.wins + 1, u: now() } : r)) };
+      return { ...d, runs: [...d.runs, { id: newId(), teamId, start: now(), wins: 1, u: now() }] };
     });
 
   const undoWin = (teamId: string) =>
     update((d) => {
       const cur = d.runs.find((r) => r.teamId === teamId && !r.end);
       if (!cur) return d;
-      if (cur.wins <= 1) return { ...d, runs: d.runs.filter((r) => r !== cur) };
-      return { ...d, runs: d.runs.map((r) => (r === cur ? { ...r, wins: r.wins - 1 } : r)) };
+      if (cur.wins <= 1)
+        return { ...d, runs: d.runs.filter((r) => r !== cur), deleted: [...(d.deleted ?? []), cur.id] };
+      return { ...d, runs: d.runs.map((r) => (r === cur ? { ...r, wins: r.wins - 1, u: now() } : r)) };
     });
 
   /** Cierra la racha en curso con una derrota. Si no había racha, guarda una de 0 victorias. */
   const addLoss = (teamId: string, note: string) =>
     update((d) => {
-      const now = new Date().toISOString();
+      const t = now();
       const cur = d.runs.find((r) => r.teamId === teamId && !r.end);
       const clean = note.trim() || undefined;
-      if (cur) return { ...d, runs: d.runs.map((r) => (r === cur ? { ...r, end: now, note: clean } : r)) };
-      return { ...d, runs: [...d.runs, { id: newId(), teamId, start: now, end: now, wins: 0, note: clean }] };
+      if (cur) return { ...d, runs: d.runs.map((r) => (r === cur ? { ...r, end: t, note: clean, u: t } : r)) };
+      return { ...d, runs: [...d.runs, { id: newId(), teamId, start: t, end: t, wins: 0, note: clean, u: t }] };
     });
 
-  const removeRun = (id: string) => update((d) => ({ ...d, runs: d.runs.filter((r) => r.id !== id) }));
+  const removeRun = (id: string) =>
+    update((d) => ({ ...d, runs: d.runs.filter((r) => r.id !== id), deleted: [...(d.deleted ?? []), id] }));
 
-  const selectTeam = (teamId: string) => update((d) => ({ ...d, selectedTeam: teamId }));
+  const selectTeam = (teamId: string) => setStreakData({ ...getStreakData(), selectedTeam: teamId }, true);
 
-  const replaceAll = (next: StreakData) => update(() => next);
+  const replaceAll = (next: StreakData) =>
+    update(() => ({
+      ...next,
+      version: 1,
+      deleted: next.deleted ?? [],
+      runs: next.runs.map((r) => ({ ...r, u: r.u ?? now() })),
+    }));
 
   const statsFor = (teamId: string) => {
     const runs = data.runs.filter((r) => r.teamId === teamId);

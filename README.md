@@ -35,6 +35,16 @@ npm run build    # genera la versión final en dist/
 
 La navegación usa `#/...` y rutas relativas, así que funciona con cualquier nombre de repositorio.
 
+## Rachas en la nube (Supabase)
+
+Con la sesión iniciada (enlace al email), las rachas se guardan en Supabase y se ven en todos los dispositivos.
+Sin sesión, se quedan solo en el navegador.
+
+- Configuración del cliente: `src/data/supabase.ts` (URL y clave *publishable*, que son públicas).
+- Tabla y reglas de seguridad: `supabase/schema.sql` (pegar en Supabase › SQL Editor).
+- En Supabase › Authentication › URL Configuration: *Site URL* = la dirección de GitHub Pages, y en
+  *Redirect URLs* añadir también `http://localhost:5173/**` para probar en local.
+
 ## Editar el contenido
 
 | Qué cambiar | Archivo |
@@ -42,7 +52,8 @@ La navegación usa `#/...` y rutas relativas, así que funciona con cualquier no
 | Textos de cada equipo (cómo jugar, peligros, caja/fila); los propios llevan `custom: true` | `src/data/teams.ts` |
 | Sets de los Pokémon (objeto, EVs, movimientos…) | `src/data/sets.ts` |
 | Mecánicas, reglas de oro, orden de prueba y fuentes | `src/data/mechanics.ts` |
-| Contador de rachas (lógica y almacenamiento) | `src/data/streaks.ts` |
+| Contador de rachas (lógica, almacenamiento y fusión) | `src/data/streaks.ts` |
+| Sincronización con la cuenta | `src/data/sync.ts` |
 | Estilos | `src/styles.css` |
 
 Los sprites se cargan desde [PokéAPI](https://github.com/PokeAPI/sprites).

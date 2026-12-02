@@ -736,3 +736,64 @@ details.trainer > summary {
   font-size: 0.95rem;
   color: var(--muted);
 }
+
+.mini.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.pick-help {
+  margin: 10px 0 0;
+}
+.rival-team .mon-grid {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.rival-set.hl {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* Sincronización */
+.sync h2 {
+  margin-bottom: 4px;
+}
+.sync-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.sync-row p {
+  margin: 2px 0 0;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex: none;
+  background: var(--muted);
+}
+.dot.ok {
+  background: #1a7f37;
+}
+.dot.syncing {
+  background: #d4a72c;
+}
+.dot.error {
+  background: var(--danger);
+}
+.login-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.login-form .search {
+  flex: 1 1 220px;
+  margin: 0;
+}
+.error-text {
+  color: var(--danger);
+}

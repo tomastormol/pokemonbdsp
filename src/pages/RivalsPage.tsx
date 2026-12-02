@@ -17,7 +17,7 @@ interface RTrainer {
   n: string; // nombre en español (clase traducida)
   o: string; // nombre original en inglés
   f: "singles" | "doubles";
-  s: string[];
+  t: string[][]; // cada elemento es un equipo completo (ids de set)
 }
 interface RBoss {
   f: "singles" | "doubles";
@@ -53,10 +53,20 @@ const ivText = (iv: number[]) => {
   return odd.length ? odd.join(" / ") : "";
 };
 
-function SetCard({ s, users, otherLabel }: { s: RSet; users?: RTrainer[]; otherLabel?: string }) {
+function SetCard({
+  s,
+  users,
+  otherLabel,
+  highlight,
+}: {
+  s: RSet;
+  users?: RTrainer[];
+  otherLabel?: string;
+  highlight?: boolean;
+}) {
   const ivs = ivText(s.iv);
   return (
-    <article className="card mon rival-set">
+    <article className={`card mon rival-set${highlight ? " hl" : ""}`}>
       <header className="mon-head">
         <img className="sprite" src={SPRITE(s.sprite)} alt={s.sp} width={56} height={56} loading="lazy" />
         <div>
@@ -105,6 +115,63 @@ function SetCard({ s, users, otherLabel }: { s: RSet; users?: RTrainer[]; otherL
   );
 }
 
+function TrainerCard({ t, sets, defaultOpen }: { t: RTrainer; sets: Record<string, RSet>; defaultOpen: boolean }) {
+  const [pick, setPick] = useState<string | null>(null);
+  const species = [...new Set(t.t.flat().map((id) => sets[id].sp))].sort((a, b) => a.localeCompare(b, "es"));
+  const teams = t.t
+    .map((team, i) => ({ team, i }))
+    .filter(({ team }) => !pick || team.some((id) => sets[id].sp === pick));
+  return (
+    <details className="trainer" open={defaultOpen}>
+      <summary>
+        <strong>{t.n}</strong>{" "}
+        <span className="muted small">
+          · {t.t.length} equipo{t.t.length === 1 ? "" : "s"} posible{t.t.length === 1 ? "" : "s"}
+        </span>
+      </summary>
+      {t.t.length > 1 && (
+        <>
+          <p className="small pick-help">¿Qué Pokémon te ha sacado? Tócalo y te quedan solo sus equipos:</p>
+          <div className="trainer-mons">
+            {species.map((sp) => {
+              const any = t.t.flat().find((id) => sets[id].sp === sp)!;
+              return (
+                <button
+                  key={sp}
+                  type="button"
+                  className={`mini${pick === sp ? " on" : ""}`}
+                  onClick={() => setPick(pick === sp ? null : sp)}
+                  aria-pressed={pick === sp}
+                >
+                  <img src={SPRITE(sets[any].sprite)} alt="" width={40} height={40} loading="lazy" />
+                  <span className="small">{sp}</span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+      {teams.map(({ team, i }) => (
+        <div key={i} className="rival-team">
+          <h3 className="team-title">
+            Equipo {i + 1} de {t.t.length}
+          </h3>
+          <div className="mon-grid">
+            {team.map((id) => (
+              <SetCard key={id} s={sets[id]} highlight={pick !== null && sets[id].sp === pick} />
+            ))}
+          </div>
+        </div>
+      ))}
+      {pick && (
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setPick(null)}>
+          Ver todos los equipos
+        </button>
+      )}
+    </details>
+  );
+}
+
 export function RivalsPage() {
   const [data, setData] = useState<TowerData | null>(null);
   const [error, setError] = useState(false);
@@ -131,7 +198,7 @@ export function RivalsPage() {
     data?.trainers
       .filter((t) => t.f === format)
       .forEach((t) =>
-        [...new Set(t.s)].forEach((id) => {
+        [...new Set(t.t.flat())].forEach((id) => {
           if (!m.has(id)) m.set(id, []);
           m.get(id)!.push(t);
         }),
@@ -160,8 +227,8 @@ export function RivalsPage() {
       <section className="hero">
         <h1>Rivales de la Torre</h1>
         <p className="muted">
-          Todos los Pokémon y entrenadores de la <strong>Clase Maestra</strong>, con sus sets en español. Escribe el
-          Pokémon que te ha sacado el rival y verás todos sus sets posibles.
+          Todos los entrenadores de la <strong>Clase Maestra</strong> con sus equipos completos en español. Busca al
+          entrenador, toca el Pokémon que te ha sacado y verás su equipo con todos los sets.
         </p>
         <div className="seg" role="tablist" aria-label="Modalidad">
           <button type="button" className={format === "singles" ? "on" : ""} onClick={() => setFormat("singles")}>
@@ -178,6 +245,27 @@ export function RivalsPage() {
 
       {data && (
         <>
+          <section className="card">
+            <h2>Buscar entrenador</h2>
+            <input
+              className="search"
+              type="search"
+              placeholder="Clase o nombre: Ornitólogo Anissa, Famosa, Jugón…"
+              value={tq}
+              onChange={(e) => setTq(e.target.value)}
+            />
+            <p className="muted small">
+              Las clases están en español; los nombres propios, como en la web original (en tu juego pueden ser
+              otros: si no lo encuentras, busca por la clase).
+            </p>
+            {trainerResults.slice(0, 30).map((t) => (
+              <TrainerCard key={t.o} t={t} sets={data.sets} defaultOpen={trainerResults.length <= 2} />
+            ))}
+            {norm(tq).length >= 2 && trainerResults.length === 0 && (
+              <p className="muted small">No hay entrenadores con ese nombre en esta modalidad.</p>
+            )}
+          </section>
+
           <section className="card">
             <h2>Buscar por Pokémon rival</h2>
             <input
@@ -214,47 +302,6 @@ export function RivalsPage() {
               ))}
             </div>
           )}
-
-          <section className="card">
-            <h2>Buscar entrenador</h2>
-            <input
-              className="search"
-              type="search"
-              placeholder="Clase o nombre: Famosa, Jugón, Tasha…"
-              value={tq}
-              onChange={(e) => setTq(e.target.value)}
-            />
-            <p className="muted small">
-              Las clases están en español; los nombres propios, como en la web original (pueden variar en tu juego).
-            </p>
-            {trainerResults.slice(0, 30).map((t) => {
-              const ids = [...new Set(t.s)];
-              return (
-                <details key={t.o} className="trainer">
-                  <summary>
-                    <strong>{t.n}</strong> <span className="muted small">· {ids.length} Pokémon posibles</span>
-                  </summary>
-                  <div className="trainer-mons">
-                    {ids.map((id) => {
-                      const s = data.sets[id];
-                      return (
-                        <button key={id} type="button" className="mini" onClick={() => setQ(s.sp)}>
-                          <img src={SPRITE(s.sprite)} alt="" width={40} height={40} loading="lazy" />
-                          <span className="small">
-                            {s.sp} <span className="muted">set {s.set}</span>
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="muted small">Toca un Pokémon para ver sus sets arriba.</p>
-                </details>
-              );
-            })}
-            {norm(tq).length >= 2 && trainerResults.length === 0 && (
-              <p className="muted small">No hay entrenadores con ese nombre en esta modalidad.</p>
-            )}
-          </section>
 
           <section className="card">
             <h2>Jefes de cada rango ({format === "singles" ? "Individuales" : "Dobles"})</h2>

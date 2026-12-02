@@ -3,6 +3,100 @@ import { SETS } from "../data/sets";
 import { TEAMS, findTeam } from "../data/teams";
 import { isValidData, useStreaks } from "../data/streaks";
 import { Sprite, formatWins } from "../components/ui";
+import { sendLoginLink, signOut, syncNow, useSync } from "../data/sync";
+
+function SyncCard() {
+  const sync = useSync();
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const urlError = /error_description=([^&]+)/.exec(window.location.hash)?.[1];
+
+  if (!sync.ready) return null;
+
+  if (sync.session) {
+    const when = sync.lastSync
+      ? new Date(sync.lastSync).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })
+      : null;
+    return (
+      <section className="card sync">
+        <div className="sync-row">
+          <span className={`dot ${sync.status}`} aria-hidden />
+          <div>
+            <strong>Sincronizado con tu cuenta</strong>
+            <p className="muted small">
+              {sync.session.user.email}
+              {sync.status === "syncing" && " · sincronizando…"}
+              {sync.status === "ok" && when && ` · última vez a las ${when}`}
+              {sync.status === "error" && ` · error: ${sync.error}`}
+            </p>
+          </div>
+        </div>
+        <div className="actions">
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => void syncNow()}>
+            Sincronizar ahora
+          </button>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => void signOut()}>
+            Cerrar sesión
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  const send = async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      await sendLoginLink(email);
+      setSent(true);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="card sync">
+      <h2>Guardar en la nube</h2>
+      <p className="muted small">
+        Inicia sesión con tu email para tener las mismas rachas en el móvil y en el PC. Sin contraseña: te llega un
+        enlace. Las rachas que ya tienes en este navegador se suben a tu cuenta.
+      </p>
+      {urlError && <p className="small error-text">El enlace no ha funcionado ({decodeURIComponent(urlError.replace(/\+/g, " "))}). Pide otro.</p>}
+      {sent ? (
+        <p className="small">
+          Te hemos enviado un enlace a <strong>{email}</strong>. Ábrelo <strong>en este mismo dispositivo</strong> y
+          volverás aquí con la sesión iniciada. Si no llega, mira en spam.
+        </p>
+      ) : (
+        <form
+          className="login-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (email.includes("@")) void send();
+          }}
+        >
+          <input
+            type="email"
+            className="search"
+            placeholder="tu@email.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
+            required
+          />
+          <button type="submit" className="btn" disabled={busy}>
+            {busy ? "Enviando…" : "Enviarme el enlace"}
+          </button>
+        </form>
+      )}
+      {err && <p className="small error-text">No se ha podido enviar: {err}</p>}
+    </section>
+  );
+}
 
 const GROUPS = [
   { key: "mine", label: "Mis equipos", teams: TEAMS.filter((t) => t.custom) },
@@ -70,10 +164,12 @@ export function StreaksPage() {
       <section className="hero">
         <h1>Mis rachas</h1>
         <p className="muted">
-          Apunta cada victoria al terminar el combate. Se guarda en este navegador; haz una copia de vez en cuando
-          (abajo del todo).
+          Apunta cada victoria al terminar el combate. Con la sesión iniciada se guarda en tu cuenta y la ves en todos
+          tus dispositivos; sin sesión, solo en este navegador.
         </p>
       </section>
+
+      <SyncCard />
 
       <section className="card">
         <h2>Equipo</h2>

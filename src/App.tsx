@@ -37,7 +37,11 @@ export default function App() {
 
   let page: ReactNode;
   let active = "#/";
-  if (parts[0] === "equipo" && parts[1]) {
+  if (hash.includes("access_token") || hash.includes("error_description")) {
+    // Vuelta desde el enlace del email: Supabase lee la sesión de la dirección.
+    page = <StreaksPage />;
+    active = "#/rachas";
+  } else if (parts[0] === "equipo" && parts[1]) {
     page = <TeamPage id={parts[1]} />;
     const f = findTeam(parts[1])?.format;
     active = f === "singles" ? "#/individuales" : f === "doubles" ? "#/dobles" : "#/";

@@ -1,0 +1,292 @@
+import { useEffect, useMemo, useState } from "react";
+
+interface RSet {
+  sp: string;
+  en: string;
+  dex: number;
+  sprite: number;
+  set: number | string;
+  ab: string;
+  nat: string;
+  item: string;
+  moves: string[];
+  iv: number[];
+  ev: number[];
+}
+interface RTrainer {
+  n: string; // nombre en español (clase traducida)
+  o: string; // nombre original en inglés
+  f: "singles" | "doubles";
+  s: string[];
+}
+interface RBoss {
+  f: "singles" | "doubles";
+  r: number;
+  n: string;
+  o: string;
+  teams: RSet[][];
+}
+interface TowerData {
+  source: string;
+  sets: Record<string, RSet>;
+  trainers: RTrainer[];
+  bosses: RBoss[];
+}
+
+const STAT = ["PS", "At", "Def", "AtE", "DefE", "Vel"];
+const SPRITE = (id: number) =>
+  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+
+const evText = (ev: number[]) =>
+  ev
+    .map((v, i) => (v ? `${v} ${STAT[i]}` : ""))
+    .filter(Boolean)
+    .join(" / ") || "Sin EVs";
+const ivText = (iv: number[]) => {
+  const odd = iv.map((v, i) => (v !== 31 ? `${v} ${STAT[i]}` : "")).filter(Boolean);
+  return odd.length ? odd.join(" / ") : "";
+};
+
+function SetCard({ s, users, otherLabel }: { s: RSet; users?: RTrainer[]; otherLabel?: string }) {
+  const ivs = ivText(s.iv);
+  return (
+    <article className="card mon rival-set">
+      <header className="mon-head">
+        <img className="sprite" src={SPRITE(s.sprite)} alt={s.sp} width={56} height={56} loading="lazy" />
+        <div>
+          <span className="tag">Set {s.set}</span>
+          <h3>{s.sp}</h3>
+          <p className="muted small">@ {s.item || "sin objeto"}</p>
+        </div>
+      </header>
+      <dl className="facts">
+        <dt>Habilidad</dt>
+        <dd>{s.ab}</dd>
+        <dt>Naturaleza</dt>
+        <dd>{s.nat}</dd>
+        <dt>EVs</dt>
+        <dd>{evText(s.ev)}</dd>
+        {ivs && (
+          <>
+            <dt>IVs</dt>
+            <dd>{ivs} (resto 31)</dd>
+          </>
+        )}
+      </dl>
+      <ul className="moves">
+        {s.moves.map((m) => (
+          <li key={m}>{m}</li>
+        ))}
+      </ul>
+      {users && users.length === 0 && (
+        <p className="muted small">No lo usa nadie en esta modalidad{otherLabel ? ` (solo en ${otherLabel})` : ""}.</p>
+      )}
+      {users && users.length > 0 && (
+        <details className="users">
+          <summary>
+            Lo usan {users.length} entrenador{users.length === 1 ? "" : "es"}
+          </summary>
+          <ul className="small">
+            {users.map((t) => (
+              <li key={t.o}>
+                {t.n} <span className="muted">· {t.o}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </article>
+  );
+}
+
+export function RivalsPage() {
+  const [data, setData] = useState<TowerData | null>(null);
+  const [error, setError] = useState(false);
+  const [format, setFormat] = useState<"singles" | "doubles">("singles");
+  const [q, setQ] = useState("");
+  const [tq, setTq] = useState("");
+
+  useEffect(() => {
+    fetch("./data/torre.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(setData)
+      .catch(() => setError(true));
+  }, []);
+
+  const species = useMemo(() => {
+    if (!data) return [];
+    const names = new Map<string, string>();
+    Object.values(data.sets).forEach((s) => names.set(s.sp, s.en));
+    return [...names.entries()].sort((a, b) => a[0].localeCompare(b[0], "es"));
+  }, [data]);
+
+  const usersBySet = useMemo(() => {
+    const m = new Map<string, RTrainer[]>();
+    data?.trainers
+      .filter((t) => t.f === format)
+      .forEach((t) =>
+        [...new Set(t.s)].forEach((id) => {
+          if (!m.has(id)) m.set(id, []);
+          m.get(id)!.push(t);
+        }),
+      );
+    return m;
+  }, [data, format]);
+
+  const results = useMemo(() => {
+    if (!data || norm(q).length < 2) return [];
+    const k = norm(q);
+    return Object.entries(data.sets)
+      .filter(([, s]) => norm(s.sp).includes(k) || norm(s.en).includes(k))
+      .sort((a, b) => a[1].sp.localeCompare(b[1].sp, "es") || String(a[1].set).localeCompare(String(b[1].set)));
+  }, [data, q]);
+
+  const trainerResults = useMemo(() => {
+    if (!data || norm(tq).length < 2) return [];
+    const k = norm(tq);
+    return data.trainers.filter((t) => t.f === format && (norm(t.n).includes(k) || norm(t.o).includes(k)));
+  }, [data, tq, format]);
+
+  const exact = species.find(([es]) => norm(es) === norm(q));
+
+  return (
+    <>
+      <section className="hero">
+        <h1>Rivales de la Torre</h1>
+        <p className="muted">
+          Todos los Pokémon y entrenadores de la <strong>Clase Maestra</strong>, con sus sets en español. Escribe el
+          Pokémon que te ha sacado el rival y verás todos sus sets posibles.
+        </p>
+        <div className="seg" role="tablist" aria-label="Modalidad">
+          <button type="button" className={format === "singles" ? "on" : ""} onClick={() => setFormat("singles")}>
+            Individuales
+          </button>
+          <button type="button" className={format === "doubles" ? "on" : ""} onClick={() => setFormat("doubles")}>
+            Dobles
+          </button>
+        </div>
+      </section>
+
+      {error && <p className="card">No se han podido cargar los datos. Recarga la página.</p>}
+      {!data && !error && <p className="muted">Cargando datos…</p>}
+
+      {data && (
+        <>
+          <section className="card">
+            <h2>Buscar por Pokémon rival</h2>
+            <input
+              className="search"
+              type="search"
+              list="rival-species"
+              placeholder="Ej.: Gastrodon, Garchomp, Raikou…"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+            />
+            <datalist id="rival-species">
+              {species.map(([es]) => (
+                <option key={es} value={es} />
+              ))}
+            </datalist>
+            {norm(q).length >= 2 && (
+              <p className="muted small">
+                {results.length === 0
+                  ? "Ese Pokémon no aparece en la Clase Maestra."
+                  : `${results.length} set${results.length === 1 ? "" : "s"}${exact ? ` de ${exact[0]}` : ""}. El número de entrenadores es de la modalidad elegida.`}
+              </p>
+            )}
+          </section>
+
+          {results.length > 0 && (
+            <div className="mon-grid">
+              {results.slice(0, 40).map(([id, s]) => (
+                <SetCard
+                  key={id}
+                  s={s}
+                  users={usersBySet.get(id) ?? []}
+                  otherLabel={format === "singles" ? "dobles" : "individuales"}
+                />
+              ))}
+            </div>
+          )}
+
+          <section className="card">
+            <h2>Buscar entrenador</h2>
+            <input
+              className="search"
+              type="search"
+              placeholder="Clase o nombre: Famosa, Jugón, Tasha…"
+              value={tq}
+              onChange={(e) => setTq(e.target.value)}
+            />
+            <p className="muted small">
+              Las clases están en español; los nombres propios, como en la web original (pueden variar en tu juego).
+            </p>
+            {trainerResults.slice(0, 30).map((t) => {
+              const ids = [...new Set(t.s)];
+              return (
+                <details key={t.o} className="trainer">
+                  <summary>
+                    <strong>{t.n}</strong> <span className="muted small">· {ids.length} Pokémon posibles</span>
+                  </summary>
+                  <div className="trainer-mons">
+                    {ids.map((id) => {
+                      const s = data.sets[id];
+                      return (
+                        <button key={id} type="button" className="mini" onClick={() => setQ(s.sp)}>
+                          <img src={SPRITE(s.sprite)} alt="" width={40} height={40} loading="lazy" />
+                          <span className="small">
+                            {s.sp} <span className="muted">set {s.set}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="muted small">Toca un Pokémon para ver sus sets arriba.</p>
+                </details>
+              );
+            })}
+            {norm(tq).length >= 2 && trainerResults.length === 0 && (
+              <p className="muted small">No hay entrenadores con ese nombre en esta modalidad.</p>
+            )}
+          </section>
+
+          <section className="card">
+            <h2>Jefes de cada rango ({format === "singles" ? "Individuales" : "Dobles"})</h2>
+            <p className="muted small">Cada jefe usa uno de estos tres equipos al azar.</p>
+            {data.bosses
+              .filter((b) => b.f === format)
+              .map((b) => (
+                <details key={`${b.f}-${b.r}`} className="trainer">
+                  <summary>
+                    <strong>Rango {b.r}</strong> · {b.n}
+                    {b.n !== b.o && <span className="muted small"> ({b.o})</span>}
+                  </summary>
+                  {b.teams.map((team, i) => (
+                    <div key={i}>
+                      <h3 className="team-title">Equipo {i + 1}</h3>
+                      <div className="mon-grid">
+                        {team.map((s, j) => (
+                          <SetCard key={j} s={s} />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </details>
+              ))}
+          </section>
+
+          <p className="muted small">
+            Datos de la web de altissimo1 (a partir de la hoja de SadisticMystic), traducidos con los nombres oficiales
+            en español del juego.
+          </p>
+        </>
+      )}
+    </>
+  );
+}

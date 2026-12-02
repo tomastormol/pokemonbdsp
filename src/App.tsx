@@ -5,11 +5,13 @@ import { TeamPage } from "./pages/TeamPage";
 import { MechanicsPage } from "./pages/MechanicsPage";
 import { RulesPage } from "./pages/RulesPage";
 import { StreaksPage } from "./pages/StreaksPage";
+import { RivalsPage } from "./pages/RivalsPage";
 import { findTeam } from "./data/teams";
 
 const NAV = [
   { hash: "#/", label: "Mi partida", short: "Partida" },
   { hash: "#/rachas", label: "Mis rachas", short: "Rachas" },
+  { hash: "#/rivales", label: "Rivales", short: "Rivales" },
   { hash: "#/individuales", label: "Individuales", short: "1v1" },
   { hash: "#/dobles", label: "Dobles", short: "2v2" },
   { hash: "#/mecanicas", label: "Mecánicas", short: "Mecánicas" },
@@ -48,6 +50,9 @@ export default function App() {
   } else if (parts[0] === "mecanicas") {
     page = <MechanicsPage />;
     active = "#/mecanicas";
+  } else if (parts[0] === "rivales") {
+    page = <RivalsPage />;
+    active = "#/rivales";
   } else if (parts[0] === "rachas") {
     page = <StreaksPage />;
     active = "#/rachas";

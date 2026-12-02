@@ -945,3 +945,31 @@ details.trainer > summary {
 .stat.total .stat-val {
   color: var(--accent);
 }
+
+/* Nombres del juego */
+.mine-tag {
+  margin-left: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1a7f37;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 0 5px;
+  vertical-align: middle;
+}
+.alias-box p {
+  margin: 6px 0 0;
+}
+.alias-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+}
+.alias-form .search {
+  flex: 1 1 200px;
+  margin: 0;
+}

@@ -18,6 +18,8 @@ export interface StreakData {
   /** Ids de rachas borradas, para que el borrado también llegue a los otros dispositivos. */
   deleted?: string[];
   selectedTeam?: string;
+  /** Nombres de entrenador tal como salen en tu juego, por nombre original. Nombre vacío = alias quitado. */
+  aliases?: Record<string, { name: string; u: string }>;
 }
 
 const KEY = "torre-bdsp-rachas-v1";
@@ -102,7 +104,11 @@ export function mergeData(local: StreakData, remote: StreakData): StreakData {
     const r = runs[i];
     if (!r.end && activeByTeam.get(r.teamId) !== r) runs[i] = { ...r, end: stampOf(r) };
   }
-  return { version: 1, runs, deleted: [...deleted], selectedTeam: local.selectedTeam };
+  const aliases: Record<string, { name: string; u: string }> = { ...(remote.aliases ?? {}) };
+  for (const [k, v] of Object.entries(local.aliases ?? {})) {
+    if (!aliases[k] || v.u > aliases[k].u) aliases[k] = v;
+  }
+  return { version: 1, runs, deleted: [...deleted], selectedTeam: local.selectedTeam, aliases };
 }
 
 export function sameRuns(a: StreakData, b: StreakData) {
@@ -110,6 +116,7 @@ export function sameRuns(a: StreakData, b: StreakData) {
     JSON.stringify([
       [...d.runs].sort((x, y) => x.id.localeCompare(y.id)),
       [...(d.deleted ?? [])].sort(),
+      Object.entries(d.aliases ?? {}).sort(([a], [b]) => a.localeCompare(b)),
     ]);
   return key(a) === key(b);
 }
@@ -162,6 +169,12 @@ export function useStreaks() {
   const removeRun = (id: string) =>
     update((d) => ({ ...d, runs: d.runs.filter((r) => r.id !== id), deleted: [...(d.deleted ?? []), id] }));
 
+  /** Guarda cómo se llama un entrenador en tu juego (vacío = quitar). */
+  const setAlias = (original: string, name: string) =>
+    update((d) => ({ ...d, aliases: { ...(d.aliases ?? {}), [original]: { name: name.trim(), u: now() } } }));
+
+  const aliasOf = (original: string) => data.aliases?.[original]?.name || "";
+
   const selectTeam = (teamId: string) => setStreakData({ ...getStreakData(), selectedTeam: teamId }, true);
 
   const replaceAll = (next: StreakData) =>
@@ -182,5 +195,5 @@ export function useStreaks() {
     };
   };
 
-  return { data, active, addWin, undoWin, addLoss, removeRun, selectTeam, replaceAll, statsFor };
+  return { data, active, addWin, undoWin, addLoss, removeRun, selectTeam, replaceAll, statsFor, setAlias, aliasOf };
 }

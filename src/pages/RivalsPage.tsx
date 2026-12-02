@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { TypeBadge, WeaknessPanel, useDex, type DexData, type DexMon } from "../components/dex";
+import { useStreaks } from "../data/streaks";
 
 /** Pokédex compartida por las tarjetas de esta página (tipos y debilidades). */
 const DexCtx = createContext<{ dex: DexData | null; bySp: Map<string, DexMon> }>({ dex: null, bySp: new Map() });
@@ -147,6 +148,10 @@ function SetCard({
 
 function TrainerCard({ t, sets, defaultOpen }: { t: RTrainer; sets: Record<string, RSet>; defaultOpen: boolean }) {
   const [pick, setPick] = useState<string | null>(null);
+  const { aliasOf, setAlias } = useStreaks();
+  const alias = aliasOf(t.o);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
   const species = [...new Set(t.t.flat().map((id) => sets[id].sp))].sort((a, b) => a.localeCompare(b, "es"));
   const teams = t.t
     .map((team, i) => ({ team, i }))
@@ -154,11 +159,65 @@ function TrainerCard({ t, sets, defaultOpen }: { t: RTrainer; sets: Record<strin
   return (
     <details className="trainer" open={defaultOpen}>
       <summary>
-        <strong>{t.n}</strong>{" "}
+        <strong>{alias || t.n}</strong>
+        {alias && <span className="mine-tag">tu juego</span>}{" "}
         <span className="muted small">
           · {t.t.length} equipo{t.t.length === 1 ? "" : "s"} posible{t.t.length === 1 ? "" : "s"}
         </span>
       </summary>
+      <div className="alias-box">
+        {editing ? (
+          <form
+            className="alias-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setAlias(t.o, draft);
+              setEditing(false);
+            }}
+          >
+            <input
+              className="search"
+              autoFocus
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder="Ej.: Pescador Robert"
+              maxLength={60}
+            />
+            <button type="submit" className="btn btn-sm">
+              Guardar
+            </button>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEditing(false)}>
+              Cancelar
+            </button>
+          </form>
+        ) : (
+          <p className="small muted">
+            {alias ? (
+              <>
+                En la web original: {t.n} ({t.o}).{" "}
+              </>
+            ) : null}
+            <button
+              type="button"
+              className="linklike"
+              onClick={() => {
+                setDraft(alias || t.n);
+                setEditing(true);
+              }}
+            >
+              {alias ? "Cambiar nombre" : "✎ Así se llama en mi juego"}
+            </button>
+            {alias && (
+              <>
+                {" · "}
+                <button type="button" className="linklike" onClick={() => setAlias(t.o, "")}>
+                  Quitar
+                </button>
+              </>
+            )}
+          </p>
+        )}
+      </div>
       {t.t.length > 1 && (
         <>
           <p className="small pick-help">¿Qué Pokémon te ha sacado? Tócalo y te quedan solo sus equipos:</p>
@@ -247,11 +306,16 @@ export function RivalsPage() {
       .sort((a, b) => a[1].sp.localeCompare(b[1].sp, "es") || String(a[1].set).localeCompare(String(b[1].set)));
   }, [data, q]);
 
+  const { aliasOf } = useStreaks();
   const trainerResults = useMemo(() => {
     if (!data || norm(tq).length < 2) return [];
     const k = norm(tq);
-    return data.trainers.filter((t) => t.f === format && (norm(t.n).includes(k) || norm(t.o).includes(k)));
-  }, [data, tq, format]);
+    return data.trainers
+      .filter(
+        (t) => t.f === format && (norm(t.n).includes(k) || norm(t.o).includes(k) || norm(aliasOf(t.o)).includes(k)),
+      )
+      .sort((a, b) => Number(norm(aliasOf(b.o)).includes(k)) - Number(norm(aliasOf(a.o)).includes(k)));
+  }, [data, tq, format, aliasOf]);
 
   const exact = species.find(([es]) => norm(es) === norm(q));
 
@@ -288,8 +352,9 @@ export function RivalsPage() {
               onChange={(e) => setTq(e.target.value)}
             />
             <p className="muted small">
-              Las clases están en español; los nombres propios, como en la web original (en tu juego pueden ser
-              otros: si no lo encuentras, busca por la clase).
+              Los nombres propios vienen de la web original y en tu juego suelen ser otros. Si no lo encuentras,
+              busca por la clase, toca el Pokémon que te ha sacado y pulsa «Así se llama en mi juego»: la próxima vez
+              lo encontrarás por su nombre.
             </p>
             {trainerResults.slice(0, 30).map((t) => (
               <TrainerCard key={t.o} t={t} sets={data.sets} defaultOpen={trainerResults.length <= 2} />

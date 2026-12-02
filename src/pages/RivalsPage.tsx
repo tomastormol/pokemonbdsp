@@ -1,4 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { TypeBadge, WeaknessPanel, useDex, type DexData, type DexMon } from "../components/dex";
+
+/** Pokédex compartida por las tarjetas de esta página (tipos y debilidades). */
+const DexCtx = createContext<{ dex: DexData | null; bySp: Map<string, DexMon> }>({ dex: null, bySp: new Map() });
 
 interface RSet {
   sp: string;
@@ -53,6 +57,31 @@ const ivText = (iv: number[]) => {
   return odd.length ? odd.join(" / ") : "";
 };
 
+function SpTypes({ sp }: { sp: string }) {
+  const { dex, bySp } = useContext(DexCtx);
+  const m = bySp.get(sp);
+  if (!dex || !m) return null;
+  return (
+    <div className="badges">
+      {m.t.map((t) => (
+        <TypeBadge key={t} type={t} names={dex.types} />
+      ))}
+    </div>
+  );
+}
+
+function SpWeakness({ sp }: { sp: string }) {
+  const { dex, bySp } = useContext(DexCtx);
+  const m = bySp.get(sp);
+  if (!dex || !m) return null;
+  return (
+    <div className="card weak-card">
+      <h3>Debilidades de {m.n}</h3>
+      <WeaknessPanel mon={m} names={dex.types} compact />
+    </div>
+  );
+}
+
 function SetCard({
   s,
   users,
@@ -72,6 +101,7 @@ function SetCard({
         <div>
           <span className="tag">Set {s.set}</span>
           <h3>{s.sp}</h3>
+          <SpTypes sp={s.sp} />
           <p className="muted small">@ {s.item || "sin objeto"}</p>
         </div>
       </header>
@@ -151,6 +181,7 @@ function TrainerCard({ t, sets, defaultOpen }: { t: RTrainer; sets: Record<strin
           </div>
         </>
       )}
+      {pick && <SpWeakness sp={pick} />}
       {teams.map(({ team, i }) => (
         <div key={i} className="rival-team">
           <h3 className="team-title">
@@ -173,6 +204,8 @@ function TrainerCard({ t, sets, defaultOpen }: { t: RTrainer; sets: Record<strin
 }
 
 export function RivalsPage() {
+  const { dex } = useDex();
+  const dexCtx = useMemo(() => ({ dex, bySp: new Map((dex?.mons ?? []).map((m) => [m.n, m])) }), [dex]);
   const [data, setData] = useState<TowerData | null>(null);
   const [error, setError] = useState(false);
   const [format, setFormat] = useState<"singles" | "doubles">("singles");
@@ -223,7 +256,7 @@ export function RivalsPage() {
   const exact = species.find(([es]) => norm(es) === norm(q));
 
   return (
-    <>
+    <DexCtx.Provider value={dexCtx}>
       <section className="hero">
         <h1>Rivales de la Torre</h1>
         <p className="muted">
@@ -290,6 +323,7 @@ export function RivalsPage() {
             )}
           </section>
 
+          {exact && <SpWeakness sp={exact[0]} />}
           {results.length > 0 && (
             <div className="mon-grid">
               {results.slice(0, 40).map(([id, s]) => (
@@ -334,6 +368,6 @@ export function RivalsPage() {
           </p>
         </>
       )}
-    </>
+    </DexCtx.Provider>
   );
 }

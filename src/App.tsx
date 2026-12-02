@@ -6,12 +6,14 @@ import { MechanicsPage } from "./pages/MechanicsPage";
 import { RulesPage } from "./pages/RulesPage";
 import { StreaksPage } from "./pages/StreaksPage";
 import { RivalsPage } from "./pages/RivalsPage";
+import { PokedexPage } from "./pages/PokedexPage";
 import { findTeam } from "./data/teams";
 
 const NAV = [
   { hash: "#/", label: "Mi partida", short: "Partida" },
   { hash: "#/rachas", label: "Mis rachas", short: "Rachas" },
   { hash: "#/rivales", label: "Rivales", short: "Rivales" },
+  { hash: "#/pokedex", label: "Pokédex", short: "Pokédex" },
   { hash: "#/individuales", label: "Individuales", short: "1v1" },
   { hash: "#/dobles", label: "Dobles", short: "2v2" },
   { hash: "#/mecanicas", label: "Mecánicas", short: "Mecánicas" },
@@ -54,6 +56,9 @@ export default function App() {
   } else if (parts[0] === "mecanicas") {
     page = <MechanicsPage />;
     active = "#/mecanicas";
+  } else if (parts[0] === "pokedex") {
+    page = <PokedexPage />;
+    active = "#/pokedex";
   } else if (parts[0] === "rivales") {
     page = <RivalsPage />;
     active = "#/rivales";

@@ -876,6 +876,76 @@ export const TEAMS: Team[] = [
       "Cada cambio que falles, el que entra recibe un golpe supereficaz: si dudas, cambia al que mejor lo aguante.",
     ],
   },
+  {
+    id: "mine-relevo-ohko",
+    format: "singles",
+    custom: true,
+    rank: 0,
+    name: "Relevo OHKO",
+    wins: null,
+    style: "Dormir al rival, acumular Velocidad con Ninjask y pasársela a Machamp para ganar con ataques de un golpe",
+    difficulty: "Fácil",
+    author: "ScrubGang · adaptado por Tomas",
+    leads: 1,
+    box: 15,
+    row: 1,
+    summary:
+      "Ninjask duerme al rival, pone Sustituto y gana Velocidad cada turno; con Relevo se lo pasa todo a Machamp, que con Indefenso acierta siempre Frío Polar y Fisura.",
+    guide: [
+      {
+        title: "Cómo se juega (el 90 % de las veces)",
+        numbered: true,
+        items: [
+          "1. Ninjask sale de inicio y usa Espora: el rival se duerme.",
+          "2. Pon Sustituto. Usa Cháchara para confundir al rival o romperle la Banda Aguante.",
+          "3. Si el rival se despierta, vuelve a usar Espora. Mientras tanto, Impulso sube la Velocidad de Ninjask cada turno.",
+          "4. Relevo a Machamp: recibe el Sustituto y todas las subidas de Velocidad.",
+          "5. Con Machamp, pulsa Frío Polar o Fisura tres veces y ganas. Con Indefenso no fallan nunca.",
+          "6. Contra Pokémon con Robustez, usa Puño Dinámico o Velocidad Extrema hasta que caigan: todos los que tienen Robustez reciben al menos daño neutro de Puño Dinámico.",
+        ],
+      },
+      {
+        title: "Ninjask (inicio)",
+        items: [
+          "Es el Pokémon más rápido que se permite en la Torre (Deoxys Velocidad está prohibido).",
+          "Su trabajo es pasar las subidas de Velocidad a Machamp sin riesgo.",
+          "Cháchara confunde para romper Banda Aguante o Baya Ziuela. En su lugar puedes usar Masa Cósmica.",
+        ],
+      },
+      {
+        title: "Machamp (el que barre)",
+        items: [
+          "Frío Polar y Fisura dejan K.O. de un golpe a casi todo.",
+          "Solo esquivan las dos los Hielo/Volador (Articuno y Delibird) y los que tienen Robustez: a esos, Puño Dinámico, que les hace daño neutro.",
+          "Velocidad Extrema tiene prioridad: sirve para rematar a los que aguantan con Banda Aguante.",
+        ],
+      },
+      {
+        title: "Magnezone (opcional)",
+        items: [
+          "Hace de apoyo y de segundo atacante.",
+          "Rayo y Rayo Hielo pegan neutro a casi todo, salvo a otros Magnezone.",
+          "Onda Vacío tiene prioridad para rematar a los que llevan Banda Aguante.",
+          "En lugar de Cascabel Concha puedes llevar Baya Chiri o Baya Yapati.",
+        ],
+      },
+      {
+        title: "Cuándo no funciona y qué hacer",
+        items: [
+          "Rival de tipo Planta (Espora no le afecta): pon Sustituto y haz Relevo a Machamp. O quédate con Ninjask y usa Cháchara hasta debilitarlo.",
+          "Rival más rápido que tú: al autor solo le pasó con un Staraptor con Pañuelo Elección. Cuando vaya a usar Sacrificio, cambia a Magnezone; el resto, igual que siempre.",
+          "Rival con una habilidad que bloquea Espora: hay 3 equipos con Espeon de inicio con Espejo Mágico. Pon Sustituto cuando use Reflejo y haz Relevo directamente a Machamp o Magnezone.",
+          "Rival con un objeto que evita los estados: pon Sustituto primero y luego usa Espora o Cháchara dos veces.",
+        ],
+      },
+    ],
+    dangers: [
+      "Frío Polar no afecta a los tipo Hielo y Fisura no da a Voladores ni a los que tienen Levitación: elige el que sirva.",
+      "Indefenso también hace que los ataques del rival contra Machamp acierten siempre.",
+      "Espora tampoco funciona contra Insomnio ni Espíritu Vital.",
+      "Son Pokémon editados: ninguno aprende esos movimientos de forma normal. El juego los acepta, pero PKHeX los marca como ilegales.",
+    ],
+  },
 ];
 
 export const byFormat = (format: Team["format"]) => TEAMS.filter((t) => t.format === format && !t.custom);

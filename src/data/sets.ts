@@ -1744,6 +1744,108 @@ export const SETS: Record<string, PokemonSet[]> = {
       "nature": "Adamant",
       "natureEs": "Firme"
     }
+  ],
+  "mine-relevo-ohko": [
+    {
+      "species": "Ninjask",
+      "speciesEs": "Ninjask",
+      "dex": 291,
+      "spriteId": 291,
+      "gender": null,
+      "item": "Leftovers",
+      "itemEs": "Restos",
+      "moves": [
+        {
+          "en": "Spore",
+          "es": "Espora"
+        },
+        {
+          "en": "Substitute",
+          "es": "Sustituto"
+        },
+        {
+          "en": "Chatter",
+          "es": "Cháchara"
+        },
+        {
+          "en": "Baton Pass",
+          "es": "Relevo"
+        }
+      ],
+      "showdown": "Ninjask @ Leftovers\nAbility: Speed Boost\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Spore\n- Substitute\n- Chatter\n- Baton Pass",
+      "ability": "Speed Boost",
+      "abilityEs": "Impulso",
+      "evs": "252 HP / 4 Def / 252 Spe",
+      "nature": "Jolly",
+      "natureEs": "Alegre"
+    },
+    {
+      "species": "Machamp",
+      "speciesEs": "Machamp",
+      "dex": 68,
+      "spriteId": 68,
+      "gender": null,
+      "item": "Focus Sash",
+      "itemEs": "Banda Aguante",
+      "moves": [
+        {
+          "en": "Sheer Cold",
+          "es": "Frío Polar"
+        },
+        {
+          "en": "Fissure",
+          "es": "Fisura"
+        },
+        {
+          "en": "Extreme Speed",
+          "es": "Velocidad Extrema"
+        },
+        {
+          "en": "Dynamic Punch",
+          "es": "Puño Dinámico"
+        }
+      ],
+      "showdown": "Machamp @ Focus Sash\nAbility: No Guard\nEVs: 252 HP / 4 Atk / 252 Spe\nJolly Nature\n- Sheer Cold\n- Fissure\n- Extreme Speed\n- Dynamic Punch",
+      "ability": "No Guard",
+      "abilityEs": "Indefenso",
+      "evs": "252 HP / 4 Atk / 252 Spe",
+      "nature": "Jolly",
+      "natureEs": "Alegre"
+    },
+    {
+      "species": "Magnezone",
+      "speciesEs": "Magnezone",
+      "dex": 462,
+      "spriteId": 462,
+      "gender": null,
+      "item": "Shell Bell",
+      "itemEs": "Cascabel Concha",
+      "moves": [
+        {
+          "en": "Thunderbolt",
+          "es": "Rayo"
+        },
+        {
+          "en": "Ice Beam",
+          "es": "Rayo Hielo"
+        },
+        {
+          "en": "Vacuum Wave",
+          "es": "Onda Vacío"
+        },
+        {
+          "en": "Quiver Dance",
+          "es": "Danza Aleteo"
+        }
+      ],
+      "showdown": "Magnezone @ Shell Bell\nAbility: Sturdy\nEVs: 4 HP / 252 SpA / 252 Spe\nModest Nature\nIVs: 0 Atk\n- Thunderbolt\n- Ice Beam\n- Vacuum Wave\n- Quiver Dance",
+      "ability": "Sturdy",
+      "abilityEs": "Robustez",
+      "evs": "4 HP / 252 SpA / 252 Spe",
+      "nature": "Modest",
+      "natureEs": "Modesta",
+      "ivs": "0 Atk"
+    }
   ]
 };
 

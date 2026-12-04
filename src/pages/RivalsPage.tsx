@@ -95,6 +95,8 @@ function SetCard({
   highlight?: boolean;
 }) {
   const ivs = ivText(s.iv);
+  const { dex } = useContext(DexCtx);
+  const abilityText = dex?.ab?.[s.ab];
   return (
     <article className={`card mon rival-set${highlight ? " hl" : ""}`}>
       <header className="mon-head">
@@ -108,7 +110,10 @@ function SetCard({
       </header>
       <dl className="facts">
         <dt>Habilidad</dt>
-        <dd>{s.ab}</dd>
+        <dd>
+          {s.ab}
+          {abilityText && <span className="ab-desc">{abilityText}</span>}
+        </dd>
         <dt>Naturaleza</dt>
         <dd>{s.nat}</dd>
         <dt>EVs</dt>

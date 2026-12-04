@@ -14,6 +14,8 @@ export interface DexMon {
 export interface DexData {
   types: string[];
   mons: DexMon[];
+  /** Descripción de cada habilidad (texto del juego, en español). */
+  ab?: Record<string, string>;
 }
 
 let cache: Promise<DexData> | null = null;

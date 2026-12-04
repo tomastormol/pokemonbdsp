@@ -893,6 +893,15 @@ export const TEAMS: Team[] = [
       "Ninjask duerme al rival, pone Sustituto y gana Velocidad cada turno; con Relevo se lo pasa todo a Machamp, que con Indefenso acierta siempre Frío Polar y Fisura.",
     guide: [
       {
+        title: "⚠️ Antes de usar Espora: ¿es de tipo Planta?",
+        items: [
+          "Espora no afecta a los Pokémon de tipo Planta: no es que falle, es que son inmunes. Tampoco duerme a los que tienen Insomnio, Espíritu Vital o Funda.",
+          "La líder Gardenia lleva solo Pokémon de tipo Planta (Breloom, Roserade, Cradily, Rotom Corte, Venusaur…): contra ella, nada de Espora.",
+          "Contra un Planta: Sustituto, Relevo a Machamp lo antes posible, y Fisura o Frío Polar.",
+          "Ojo con Breloom: también tiene Espora y Ultrapuño con prioridad. No te entretengas con él.",
+        ],
+      },
+      {
         title: "Cómo se juega (el 90 % de las veces)",
         numbered: true,
         items: [
@@ -932,7 +941,7 @@ export const TEAMS: Team[] = [
       {
         title: "Cuándo no funciona y qué hacer",
         items: [
-          "Rival de tipo Planta (Espora no le afecta): pon Sustituto y haz Relevo a Machamp. O quédate con Ninjask y usa Cháchara hasta debilitarlo.",
+          "Rival de tipo Planta, como todo el equipo de Gardenia (Espora no le afecta): pon Sustituto y haz Relevo a Machamp. O quédate con Ninjask y usa Cháchara hasta debilitarlo.",
           "Rival más rápido que tú: al autor solo le pasó con un Staraptor con Pañuelo Elección. Cuando vaya a usar Sacrificio, cambia a Magnezone; el resto, igual que siempre.",
           "Rival con una habilidad que bloquea Espora: hay 3 equipos con Espeon de inicio con Espejo Mágico. Pon Sustituto cuando use Reflejo y haz Relevo directamente a Machamp o Magnezone.",
           "Rival con un objeto que evita los estados: pon Sustituto primero y luego usa Espora o Cháchara dos veces.",

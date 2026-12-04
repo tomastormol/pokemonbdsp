@@ -84,9 +84,15 @@ export function PokedexPage() {
               </div>
             </div>
           </header>
-          <p className="small">
-            <span className="muted">Habilidades:</span> {selected.a.join(" · ")}
-          </p>
+          <h3>Habilidades</h3>
+          <ul className="ability-list">
+            {selected.a.map((a) => (
+              <li key={a}>
+                <strong>{a}</strong>
+                {dex.ab?.[a] && <span className="muted"> · {dex.ab[a]}</span>}
+              </li>
+            ))}
+          </ul>
           <h3>Debilidades y resistencias</h3>
           <WeaknessPanel mon={selected} names={dex.types} />
           <h3>Estadísticas base</h3>
